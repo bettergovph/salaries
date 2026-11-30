@@ -1,0 +1,45 @@
+// Static assets + lightweight SEO meta-rewriting Worker, served at https://salaries.bettergov.ph.
+// Build first: `VITE_R2_BASE_URL="https://salaries-assets.bettergov.ph" pnpm run build`
+// Deploy: `npx wrangler deploy`
+{
+  "name": "salaries",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": [
+      "/api/v1",
+      "/api/v1/*",
+      "/mcp",
+      "/mcp/",
+      "/docs",
+      "/docs/",
+      "/",
+      "/year/*",
+      "/agencies",
+      "/agencies/*",
+      "/departments",
+      "/departments/*",
+      "/people",
+      "/people/*",
+      "/officials",
+      "/officials/*",
+      "/sectors",
+      "/pay-mix",
+      "/regions",
+      "/sources",
+      "/methodology"
+    ]
+  },
+  "routes": [
+    {
+      "pattern": "salaries.bettergov.ph",
+      "custom_domain": true
+    }
+  ]
+}

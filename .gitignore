@@ -1,0 +1,65 @@
+# -------------------------
+# Node / React / Vite / Cloudflare
+# -------------------------
+node_modules/
+dist/
+build/
+*.local
+.vite/
+.wrangler/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Internal handover notes
+HANDOVER.md
+
+# Editor junk
+.vscode/
+.idea/
+*.swp
+
+# -------------------------
+# Python & Large Pipeline Artifacts (hosted on Cloudflare R2)
+# -------------------------
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+python/venv/
+python/.venv/
+pip-wheel-metadata/
+*.sqlite3
+
+# Source PDFs (177 MB), intermediate CSVs (61 MB), Parquet (24 MB), and reports
+# Download the official PDFs, Parquet tables, and CSV reports from:
+# https://salaries-assets.bettergov.ph/
+python/inputs/
+python/output/
+python/output_csv/
+python/parquet/
+python/reports/
+python/separator/
+python/salaries.csv
+python/test_2024.csv
+
+# -------------------------
+# OS Junk
+# -------------------------
+.DS_Store
+Thumbs.db
