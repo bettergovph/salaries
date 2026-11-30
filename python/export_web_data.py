@@ -91,7 +91,8 @@ def main():
                 ROUND(SUM(COALESCE(bonus_incentives_benefits, 0)), 2) AS bonuses,
                 ROUND(SUM(COALESCE(others, 0)), 2) AS others,
                 ROUND(SUM(COALESCE(prior_years_adjustment, 0)), 2) AS priorAdj,
-                ROUND(SUM(COALESCE(discretionary_eme, 0)), 2) AS eme
+                ROUND(SUM(COALESCE(discretionary_eme, 0)), 2) AS eme,
+                ROUND(SUM(COALESCE(confidential_intelligence_fund, 0)), 2) AS cif
             FROM '{p}/details_person_summary.parquet'
             GROUP BY year
         ),
@@ -103,7 +104,7 @@ def main():
         SELECT
             r.year, r.officials, ag.agencies, ag.roleRecords,
             r.total, r.mean, r.median, r.p90, r.max, r.topEarner, r.topEarnerUnit, r.zeroPay,
-            comp.basic, comp.pera, comp.allowances, comp.bonuses, comp.others, comp.priorAdj, comp.eme,
+            comp.basic, comp.pera, comp.allowances, comp.bonuses, comp.others, comp.priorAdj, comp.eme, comp.cif,
             ib.ibRecipients, ib.ibTotal
         FROM ranked r
         LEFT JOIN ag USING (year)
@@ -378,7 +379,8 @@ def main():
                     COALESCE(p2.pos, '') AS pos, COALESCE(p2.tier, 'Other') AS tier,
                     1 AS pos_cnt, ROUND(r.amount, 2) AS total,
                     NULL AS basic, NULL AS pera, NULL AS allowances, NULL AS bonuses,
-                    NULL AS others, NULL AS prior_adj, NULL AS eme, NULL AS ib_peso, NULL AS ib_usd
+                    NULL AS others, NULL AS prior_adj, NULL AS eme, NULL AS ib_peso, NULL AS ib_usd,
+                    NULL AS cif
                 FROM '{p}/officials_ranked.parquet' r
                 LEFT JOIN p2 USING (name_normalized)
                 WHERE r.year = 2002
@@ -415,7 +417,8 @@ def main():
                     ROUND(d.prior_years_adjustment, 2) AS prior_adj,
                     ROUND(d.discretionary_eme, 2) AS eme,
                     ROUND(d.indirect_benefits_peso, 2) AS ib_peso,
-                    ROUND(d.indirect_benefits_dollar, 2) AS ib_usd
+                    ROUND(d.indirect_benefits_dollar, 2) AS ib_usd,
+                    ROUND(d.confidential_intelligence_fund, 2) AS cif
                 FROM '{p}/officials_ranked.parquet' r
                 LEFT JOIN (
                     SELECT name_normalized,
@@ -427,7 +430,8 @@ def main():
                            MAX(prior_years_adjustment) AS prior_years_adjustment,
                            MAX(discretionary_eme) AS discretionary_eme,
                            MAX(indirect_benefits_peso) AS indirect_benefits_peso,
-                           MAX(indirect_benefits_dollar) AS indirect_benefits_dollar
+                           MAX(indirect_benefits_dollar) AS indirect_benefits_dollar,
+                           MAX(confidential_intelligence_fund) AS confidential_intelligence_fund
                     FROM '{p}/details_person_summary.parquet'
                     WHERE year = {yr}
                     GROUP BY name_normalized
@@ -450,7 +454,7 @@ def main():
             "officialCols": [
                 "rank", "name", "unit", "agency", "sector", "position", "tier",
                 "posCount", "total", "basic", "pera", "allowances", "bonuses",
-                "others", "priorAdj", "eme", "ibPeso", "ibUsd",
+                "others", "priorAdj", "eme", "ibPeso", "ibUsd", "cif",
             ],
             "officials": [[clean_val(x) for x in row] for row in off_df.itertuples(index=False, name=None)],
             "agencyCols": ["sector", "region", "agency", "name", "position", "tier", "amount"],

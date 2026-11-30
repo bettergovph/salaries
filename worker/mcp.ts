@@ -43,7 +43,7 @@ CRITICAL COVERAGE NOTICE:
 ${COVERAGE_DISCLAIMER}
 
 Datasets & tools:
-- Global People Directory (40,836 unique officials across 2009–2024): use search_people to find any official by name, agency, acronym, position, tier, sector, or year, then call get_person with their slug for full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, Indirect Benefits), and agency appointments.
+- Global People Directory (40,836 unique officials across 2009–2024): use search_people to find any official by name, agency, acronym, position, tier, sector, or year, then call get_person with their slug for full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, Confidential & Intelligence Fund in 2010/2012, Indirect Benefits), and agency appointments.
 - Global Agency Directory (1,549 NGAs, GOCCs, Water Districts, SUCs): use search_directory to find agencies by name, first letter, sector, region, or year, then call get_agency with its slug for yearly trends and the officials roster for any reported year.
 - Macro & Analytics: get_overview, get_year_summary, get_sectors_and_tiers, get_regions, get_indirect_benefits, and get_sources_and_audit (with SHA-256 checksums and direct Cloudflare R2 PDF/Parquet URLs at https://salaries-assets.bettergov.ph).
 
@@ -85,7 +85,7 @@ const TOOLS: ToolDef[] = [
     name: 'get_person',
     title: 'Get Government Official Profile & Itemized Pay',
     description:
-      'Get full multi-year compensation history, agencies served, Part VI itemized pay breakdown (Basic Salary, PERA, Allowances, Bonuses, EME, Indirect Benefits PHP/USD), and agency appointments for one official.',
+      'Get full multi-year compensation history, agencies served, Part VI itemized pay breakdown (Basic Salary, PERA, Allowances, Bonuses, EME, Confidential & Intelligence Fund in 2010/2012, Indirect Benefits PHP/USD), and agency appointments for one official.',
     inputSchema: {
       type: 'object',
       required: ['slug'],

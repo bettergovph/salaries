@@ -80,6 +80,7 @@ export function OverviewTab({
           Allowances: Number((((y.allowances ?? 0) + (y.pera ?? 0)) / 1e9).toFixed(3)),
           Bonuses: Number(((y.bonuses ?? 0) / 1e9).toFixed(3)),
           EME: Number(((y.eme ?? 0) / 1e9).toFixed(3)),
+          CIF: Number(((y.cif ?? 0) / 1e9).toFixed(3)),
           Other: Number((((y.others ?? 0) + (y.priorAdj ?? 0)) / 1e9).toFixed(3)),
         })),
     [overview]
@@ -354,7 +355,7 @@ export function OverviewTab({
           <div className="card-header">
             <div>
               <h2 className="card-title">Pay Mix Evolution (2009–2024)</h2>
-              <p className="card-subtitle">Basic Salary vs. Allowances/PERA vs. Bonuses vs. Discretionary &amp; EME (₱ Billions)</p>
+              <p className="card-subtitle">Basic Salary vs. Allowances/PERA vs. Bonuses vs. Discretionary/EME &amp; CIF (₱ Billions)</p>
             </div>
           </div>
           <div className="card-body" style={{ height: 310 }}>
@@ -381,6 +382,7 @@ export function OverviewTab({
                 <Bar dataKey="Allowances" stackId="a" fill="#08286e" />
                 <Bar dataKey="Bonuses" stackId="a" fill="#b8893a" />
                 <Bar dataKey="EME" stackId="a" fill="#c8102e" />
+                <Bar dataKey="CIF" stackId="a" fill="#8c0a20" />
                 <Bar dataKey="Other" stackId="a" fill="#9fb2cc" />
               </BarChart>
             </ResponsiveContainer>

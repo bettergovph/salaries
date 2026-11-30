@@ -44,6 +44,7 @@ function hydrateYear(raw: RawYearPayload): YearDataset {
     eme: r[15] === null ? null : Number(r[15]),
     ibPeso: r[16] === null ? null : Number(r[16]),
     ibUsd: r[17] === null ? null : Number(r[17]),
+    cif: r[18] === null || r[18] === undefined ? null : Number(r[18]),
   }));
 
   const agencyRows: AgencyRow[] = raw.agencyRows.map((r) => ({

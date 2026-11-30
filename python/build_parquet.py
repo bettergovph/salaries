@@ -33,7 +33,7 @@ import pyarrow.parquet as pq
 
 
 MONEY_CLEAN_RE = re.compile(r"[^0-9.\-]")
-TIN_RE = re.compile(r"^(.*?)\s*-\s*(\d{3}-\d{3}-\d{3})\s*$")
+TIN_RE = re.compile(r"^(.*?)\s*-\s*(\d{3}(?:-\d{3}(?:-\d{3})?)?)\s*$")
 TRAILING_DASH_RE = re.compile(r"^(.*?)\s*-\s*$")
 MONTHS_RE = re.compile(r"^(.*?)\s*-\s*(\d+(?:\.\d+)?)\s*months?\s*$", re.IGNORECASE)
 REGION_RE = re.compile(

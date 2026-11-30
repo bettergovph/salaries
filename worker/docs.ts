@@ -123,7 +123,7 @@ const DOCS_HTML = `<!doctype html>
       </thead>
       <tbody>
         <tr><td><code>search_people</code></td><td>Global search across all 40,836 government officials (name, agency, acronym, position, tier, sector, letter, year).</td></tr>
-        <tr><td><code>get_person</code></td><td>Full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, Indirect Benefits), and agency appointments.</td></tr>
+        <tr><td><code>get_person</code></td><td>Full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, CIF in 2010/2012, Indirect Benefits), and agency appointments.</td></tr>
         <tr><td><code>search_directory</code></td><td>Global search across all 1,549 NGAs, GOCCs, Water Districts, and SUCs (name, letter, sector, region, year).</td></tr>
         <tr><td><code>get_agency</code></td><td>Full agency payout trend (2009–2024) plus reported officials roster for a selected year.</td></tr>
         <tr><td><code>get_overview</code></td><td>Macro 16-year totals, yearly trends, sector distribution, top cumulative earners, and multi-board leaders.</td></tr>

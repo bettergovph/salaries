@@ -204,8 +204,15 @@ export function YearView({
       { label: 'Allowances & PERA', val: (yrRow.allowances ?? 0) + (yrRow.pera ?? 0), color: '#08286e' },
       { label: 'Bonuses & Incentives', val: yrRow.bonuses ?? 0, color: '#b8893a' },
       { label: 'Discretionary & EME', val: yrRow.eme ?? 0, color: '#c8102e' },
-      { label: 'Others & Prior Adj.', val: (yrRow.others ?? 0) + (yrRow.priorAdj ?? 0), color: '#9fb2cc' },
     ];
+    if ((yrRow.cif ?? 0) > 0) {
+      items.push({
+        label: 'Confidential & Intelligence Fund',
+        val: yrRow.cif ?? 0,
+        color: '#8c0a20',
+      });
+    }
+    items.push({ label: 'Others & Prior Adj.', val: (yrRow.others ?? 0) + (yrRow.priorAdj ?? 0), color: '#9fb2cc' });
     const sum = items.reduce((a, x) => a + Math.max(0, x.val), 0) || 1;
     return items.map((x) => ({ ...x, pct: (x.val / sum) * 100 }));
   }, [yrRow]);
@@ -361,7 +368,9 @@ export function YearView({
                 <div className="card-header">
                   <div>
                     <h2 className="card-title">Year {year} Compensation Mix</h2>
-                    <p className="card-subtitle">Share of Basic Salary, Allowances, Bonuses &amp; Discretionary/EME</p>
+                    <p className="card-subtitle">
+                      Share of Basic Salary, Allowances, Bonuses, Discretionary/EME{(yrRow.cif ?? 0) > 0 ? ' & Confidential/Intelligence Fund' : ''}
+                    </p>
                   </div>
                 </div>
                 <div className="card-body">
@@ -814,6 +823,7 @@ export function YearView({
                     { key: 'allowances', label: 'Allowances' },
                     { key: 'bonuses', label: 'Bonuses' },
                     { key: 'eme', label: 'Discretionary & EME' },
+                    { key: 'cif', label: 'Confidential & Intelligence Fund' },
                   ],
                   `coa_rosa_officials_${year}.csv`
                 )

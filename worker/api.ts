@@ -561,6 +561,7 @@ export async function getPerson(
         others_php: off[13] ?? null,
         prior_years_adjustment_php: off[14] ?? null,
         discretionary_eme_php: off[15] ?? null,
+        confidential_intelligence_fund_php: off[18] ?? null,
         indirect_benefits_php: off[16] ?? null,
         indirect_benefits_usd: off[17] ?? null,
         source_pdf_url: `${R2_ORIGIN}/pdfs/CY-${inspectYear}.pdf`,

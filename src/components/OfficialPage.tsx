@@ -73,16 +73,24 @@ export function OfficialPage({
 
   const components = useMemo(() => {
     if (!yearRecord) return [];
-    return [
+    const list = [
       { label: 'Basic Salary', val: yearRecord.basic ?? 0, color: '#0b4fd9' },
       { label: 'PERA / ADCOM / Honorarium', val: yearRecord.pera ?? 0, color: '#0a44bd' },
       { label: 'Allowances', val: yearRecord.allowances ?? 0, color: '#08286e' },
       { label: 'Bonuses & Incentives', val: yearRecord.bonuses ?? 0, color: '#b8893a' },
       { label: "Prior Years' Adj.", val: yearRecord.priorAdj ?? 0, color: '#4a6b5a' },
       { label: 'Discretionary & EME', val: yearRecord.eme ?? 0, color: '#c8102e' },
-      { label: 'Others', val: yearRecord.others ?? 0, color: '#8a95aa' },
     ];
-  }, [yearRecord]);
+    if ((yearRecord.cif ?? 0) > 0 || effectiveYear === 2010 || effectiveYear === 2012) {
+      list.push({
+        label: 'Confidential & Intelligence Fund',
+        val: yearRecord.cif ?? 0,
+        color: '#8c0a20',
+      });
+    }
+    list.push({ label: 'Others', val: yearRecord.others ?? 0, color: '#8a95aa' });
+    return list;
+  }, [yearRecord, effectiveYear]);
 
   const compSum = useMemo(
     () => components.reduce((acc, c) => acc + Math.max(0, c.val), 0),

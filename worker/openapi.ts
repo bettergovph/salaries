@@ -52,7 +52,7 @@ export const OPENAPI_SPEC = {
       get: {
         summary: 'Single government official profile + itemized pay breakdown',
         description:
-          'Returns multi-year compensation history, agencies served, itemized Part VI pay components (Basic, PERA, Allowances, Bonuses, EME, Indirect Benefits), and agency appointments for the inspected year.',
+          'Returns multi-year compensation history, agencies served, itemized Part VI pay components (Basic, PERA, Allowances, Bonuses, EME, Confidential & Intelligence Fund in 2010/2012, Indirect Benefits), and agency appointments for the inspected year.',
         parameters: [
           { name: 'slug', in: 'path', required: true, schema: { type: 'string' }, example: 'remolona-eli-m-jr' },
           { name: 'year', in: 'query', schema: { type: 'integer', minimum: 2009, maximum: 2024 }, description: 'Year to inspect itemized pay and appointments (defaults to official latest year)' },

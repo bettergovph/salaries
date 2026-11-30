@@ -20,6 +20,7 @@ export interface YearSummary {
   others: number | null;
   priorAdj: number | null;
   eme: number | null;
+  cif: number | null;
   ibRecipients: number | null;
   ibTotal: number | null;
 }
@@ -226,6 +227,7 @@ export interface OfficialRecord {
   eme: number | null;
   ibPeso: number | null;
   ibUsd: number | null;
+  cif: number | null;
 }
 
 export interface AgencyRow {
