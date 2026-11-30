@@ -53,6 +53,7 @@ python/inputs/
 python/output/
 python/output_csv/
 python/parquet/
+python/hf_staging/
 python/reports/
 python/separator/
 python/salaries.csv
