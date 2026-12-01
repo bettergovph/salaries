@@ -98,7 +98,7 @@ export function SourcesTab({ data, onOpenYear, onOpenMethodology }: Props) {
           <p className="ed-section-eyebrow">SOURCE DOCUMENTS</p>
           <h2 className="ed-section-title">The {data.summary.totalPdfs} published COA ROSA PDFs</h2>
           <p className="ed-section-dek">
-            Every figure in this explorer was extracted directly from these {data.summary.totalPdfs} official Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2024). Each PDF carries a SHA-256 fingerprint so anyone can confirm they hold the exact same copy.
+            Every figure in this explorer was extracted directly from these {data.summary.totalPdfs} official Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2025). Each PDF carries a SHA-256 fingerprint so anyone can confirm they hold the exact same copy.
           </p>
         </div>
 
@@ -302,9 +302,9 @@ export function SourcesTab({ data, onOpenYear, onOpenMethodology }: Props) {
               Page numbers cited across our Parquet tables (<code className="ed-code">source_page</code>) and audit checks are <strong>1-based PDF page positions</strong> in the exact files listed above. Verify any downloaded PDF locally against its SHA-256 fingerprint:
             </p>
             <pre className="ed-pre">{`# Verify SHA-256 locally
-shasum -a 256 python/inputs/CY-2024.pdf
+shasum -a 256 python/inputs/CY-2025.pdf
 
-# Upload all 17 PDFs, 11 Parquet tables, and CSV reports to Cloudflare R2
+# Upload all 18 PDFs, 11 Parquet tables, and CSV reports to Cloudflare R2
 R2_BUCKET="salaries" ./scripts/upload_to_r2.sh
 
 # Point the web explorer to your public R2 custom domain
@@ -329,7 +329,7 @@ VITE_R2_BASE_URL="${r2Base}" pnpm run build`}</pre>
           <div className="ed-dl-card">
             <h3>Web Explorer Bundles</h3>
             <p className="ed-dl-card-sub">
-              Served directly by this app under <code className="ed-code">/data/</code> (plus 17 per-year JSON payloads).
+              Served directly by this app under <code className="ed-code">/data/</code> (plus {data.summary.totalPdfs} per-year JSON payloads).
             </p>
             <ul className="ed-dl-list">
               {data.downloads.webJson.map((f) => (
@@ -341,10 +341,10 @@ VITE_R2_BASE_URL="${r2Base}" pnpm run build`}</pre>
                 </li>
               ))}
               <li>
-                <a href="/data/years/2024.json" target="_blank" rel="noreferrer">
-                  years/2024.json (…2009)
+                <a href="/data/years/2025.json" target="_blank" rel="noreferrer">
+                  years/2025.json (…2009)
                 </a>
-                <span className="ed-dl-kind">16 YEAR FILES</span>
+                <span className="ed-dl-kind">{data.summary.totalPdfs} YEAR FILES</span>
               </li>
             </ul>
           </div>
@@ -445,7 +445,7 @@ VITE_R2_BASE_URL="${r2Base}" pnpm run build`}</pre>
                 <a href={buildR2Url('reports/data_sources_manifest.csv', data.defaultR2BaseUrl)} target="_blank" rel="noreferrer">
                   data_sources_manifest.csv
                 </a>
-                <span className="ed-dl-kind">17 PDFS · SHA-256</span>
+                <span className="ed-dl-kind">{data.summary.totalPdfs} PDFS · SHA-256</span>
               </li>
               <li>
                 <a href={buildR2Url('reports/cross_check_audit.csv', data.defaultR2BaseUrl)} target="_blank" rel="noreferrer">
@@ -489,7 +489,7 @@ ORDER BY year DESC;`}</pre>
             <tr>
               <th>Primary Source</th>
               <td>
-                Commission on Audit (COA), Republic of the Philippines — Annual Report on Salaries and Allowances (ROSA), Years 2009–2024 (
+                Commission on Audit (COA), Republic of the Philippines — Annual Report on Salaries and Allowances (ROSA), Years 2009–2025 (
                 <a href={data.coaPortalUrl} target="_blank" rel="noreferrer" style={{ color: '#0b4fd9' }}>
                   coa.gov.ph ↗
                 </a>
@@ -555,7 +555,7 @@ ORDER BY year DESC;`}</pre>
         <div className="ed-cite-box">
           <ol>
             <li>
-              <strong>Reporting year &amp; official PDF:</strong> e.g. <code className="ed-code">CY-2024.pdf</code> and its SHA-256 prefix (<code className="ed-code">{data.documents[0]?.sha256.slice(0, 12)}…</code>).
+              <strong>Reporting year &amp; official PDF:</strong> e.g. <code className="ed-code">CY-2025.pdf</code> and its SHA-256 prefix (<code className="ed-code">{data.documents[0]?.sha256.slice(0, 12)}…</code>).
             </li>
             <li>
               <strong>COA report part &amp; table:</strong> e.g. Part IV Ranked Summary (<code className="ed-code">officials_ranked.parquet</code>) or Part VI Details (<code className="ed-code">details_person_summary.parquet</code>).
@@ -571,8 +571,8 @@ ORDER BY year DESC;`}</pre>
             </li>
           </ol>
 
-          <pre className="ed-pre">{`Commission on Audit (COA), Report on Salaries and Allowances (ROSA), Year 2024
-(CY-2024.pdf, SHA-256: ${data.documents[0]?.sha256.slice(0, 16) ?? ''}…, Part IV Ranked Summary, p. ${data.documents[0]?.pdfSpotCheck.checked_page ?? 418});
+          <pre className="ed-pre">{`Commission on Audit (COA), Report on Salaries and Allowances (ROSA), Year 2025
+(CY-2025.pdf, SHA-256: ${data.documents[0]?.sha256.slice(0, 16) ?? ''}…, Part IV Ranked Summary, p. ${data.documents[0]?.pdfSpotCheck.checked_page ?? 444});
 structured & cross-checked via BetterGov.ph COA ROSA Explorer (build ${data.gitCommit}).`}</pre>
         </div>
 

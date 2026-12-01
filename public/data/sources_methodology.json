@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T09:54:01Z",
-  "gitCommit": "bce353c",
+  "generatedAt": "2026-12-01T19:09:25Z",
+  "gitCommit": "06d44a7",
   "defaultR2BaseUrl": "https://salaries-assets.bettergov.ph",
   "coaPortalUrl": "https://www.coa.gov.ph/reports/report-on-salaries-and-allowances/",
   "summary": {
-    "totalPdfs": 17,
+    "totalPdfs": 18,
     "yearsCovered": [
       2002,
       2009,
@@ -22,7 +22,8 @@
       2021,
       2022,
       2023,
-      2024
+      2024,
+      2025
     ],
     "missingYears": [
       2003,
@@ -32,21 +33,62 @@
       2007,
       2008
     ],
-    "totalPdfPages": 18590,
-    "totalPdfBytes": 185997868,
-    "totalPdfSizeLabel": "177.38 MB",
-    "totalCsvFiles": 133,
-    "totalCsvRows": 771652,
+    "totalPdfPages": 20052,
+    "totalPdfBytes": 198174199,
+    "totalPdfSizeLabel": "188.99 MB",
+    "totalCsvFiles": 142,
+    "totalCsvRows": 828814,
     "totalParquetFiles": 11,
-    "totalParquetRows": 742203,
+    "totalParquetRows": 796728,
     "totalCidErrors": 0,
-    "totalChecks": 106,
-    "checksExact": 78,
-    "checksExplained": 28,
+    "totalChecks": 113,
+    "checksExact": 84,
+    "checksExplained": 29,
     "checksWarn": 0,
-    "pdfSpotChecksPassed": 17
+    "pdfSpotChecksPassed": 18
   },
   "documents": [
+    {
+      "id": "coa-rosa-cy-2025",
+      "year": 2025,
+      "filename": "CY-2025.pdf",
+      "title": "COA Report on Salaries and Allowances \u2014 CY 2025",
+      "description": "Official Commission on Audit annual ROSA report covering Annex Excluded, Part II By Agency, Part III Alphabetical, Part IV Ranked.",
+      "r2Key": "pdfs/CY-2025.pdf",
+      "coaUrl": "https://www.coa.gov.ph/reports/report-on-salaries-and-allowances/",
+      "pages": 1462,
+      "pagesWithTables": 1435,
+      "sizeBytes": 12176331,
+      "sizeLabel": "11.61 MB",
+      "sha256": "b652f8382b41db87b740ee7c65662112aeee111db4dcb0289a3acd5c364afff1",
+      "extractionMethod": "Native PDF text layer + pdfplumber",
+      "tablesExtracted": 9,
+      "rawCsvRows": 57162,
+      "cidErrors": 0,
+      "extractionErrors": 0,
+      "sections": [
+        "Annex Excluded",
+        "Part II By Agency",
+        "Part III Alphabetical",
+        "Part IV Ranked",
+        "Part V-A Indirect Summary",
+        "Part V-B Indirect Details",
+        "Part VI Details",
+        "Annex Private Sector",
+        "Annex Acronyms"
+      ],
+      "officialsCount": 9563,
+      "totalDirectPhp": 14228498757.11,
+      "pdfSpotCheck": {
+        "actual_pages": 1462,
+        "checked_page": 444,
+        "rank1_name": "REMOLONA, ELI JR. MENDIOLA",
+        "rank1_amount": 52756463.72,
+        "surname_found": true,
+        "amount_found": true,
+        "verified": true
+      }
+    },
     {
       "id": "coa-rosa-cy-2024",
       "year": 2024,
@@ -720,6 +762,97 @@
     }
   ],
   "checks": [
+    {
+      "year": 2025,
+      "category": "Component Sum",
+      "check": "CY 2025 Part VI Pay Components Sum vs Reported Total",
+      "leftLabel": "Part VI Reported Total",
+      "leftValue": 14228498757.11,
+      "rightLabel": "Sum of Pay Components",
+      "rightValue": 14226086841.12,
+      "diffPhp": -2411915.99,
+      "diffText": "\u20b1-2,411,915.99",
+      "status": "EXPLAINED",
+      "note": "Component sum delta 0.0170% (COA source table rounding or sub-column rollup in CY 2025)."
+    },
+    {
+      "year": 2025,
+      "category": "Cross-Part",
+      "check": "CY 2025 Part IV Ranked vs Part II By-Agency",
+      "leftLabel": "Part IV Ranked (9,563 people)",
+      "leftValue": 14228498757.11,
+      "rightLabel": "Part II Agency (11,106 roles / 1,004 ag.)",
+      "rightValue": 14228498757.11,
+      "diffPhp": 0.0,
+      "diffText": "\u20b10.00",
+      "status": "EXACT",
+      "note": "Exact peso reconciliation across all agency role rows and unique officials."
+    },
+    {
+      "year": 2025,
+      "category": "Cross-Part",
+      "check": "CY 2025 Part IV Ranked vs Part III Alphabetical",
+      "leftLabel": "Part IV Ranked (9,563)",
+      "leftValue": 14228498757.11,
+      "rightLabel": "Part III Alpha (9,563)",
+      "rightValue": 14228498757.11,
+      "diffPhp": 0.0,
+      "diffText": "\u20b10.00",
+      "status": "EXACT",
+      "note": "Exact match in both headcount and total compensation."
+    },
+    {
+      "year": 2025,
+      "category": "Cross-Part",
+      "check": "CY 2025 Part IV Ranked vs Part VI Person Details",
+      "leftLabel": "Part IV Ranked (9,563)",
+      "leftValue": 14228498757.11,
+      "rightLabel": "Part VI Details (9,563)",
+      "rightValue": 14228498757.11,
+      "diffPhp": 0.0,
+      "diffText": "\u20b10.00",
+      "status": "EXACT",
+      "note": "Exact match between Part IV Ranked totals and Part VI itemized person totals."
+    },
+    {
+      "year": 2025,
+      "category": "Indirect Benefits",
+      "check": "CY 2025 Part V-A Indirect Summary vs Part V-B Details",
+      "leftLabel": "Part V-A Summary (702)",
+      "leftValue": 1282770427.84,
+      "rightLabel": "Part V-B Details (702)",
+      "rightValue": 1282770427.84,
+      "diffPhp": 0.0,
+      "diffText": "\u20b10.00",
+      "status": "EXACT",
+      "note": "Exact centavo reconciliation between Indirect Benefits Part V-A Summary and Part V-B Details."
+    },
+    {
+      "year": 2025,
+      "category": "PDF Integrity",
+      "check": "CY 2025 Source PDF pages & zero-CID extraction",
+      "leftLabel": "PDF actual pages / CID hits",
+      "leftValue": "1,462 pp \u00b7 0 CID",
+      "rightLabel": "Manifest pages / errors",
+      "rightValue": "1,462 pp \u00b7 0 err",
+      "diffPhp": null,
+      "diffText": "0",
+      "status": "EXACT",
+      "note": "Rank #1 (REMOLONA, ELI JR. MENDIOLA, \u20b152,756,463.72) verified verbatim on PDF p.444."
+    },
+    {
+      "year": 2025,
+      "category": "Web Export",
+      "check": "CY 2025 Parquet Ranked vs Web JSON (years/2025.json)",
+      "leftLabel": "Parquet Part IV Ranked",
+      "leftValue": 14228498757.11,
+      "rightLabel": "Web JSON (9,563 rows)",
+      "rightValue": 14228498757.11,
+      "diffPhp": 0.0,
+      "diffText": "\u20b10.00",
+      "status": "EXACT",
+      "note": "Record count: 9,563 Parquet vs 9,563 Web JSON (+0)."
+    },
     {
       "year": 2024,
       "category": "Component Sum",
@@ -2105,13 +2238,13 @@
         "name": "overview.json",
         "localUrl": "/data/overview.json",
         "kind": "JSON \u00b7 MACRO & RANKINGS",
-        "sizeLabel": "347 KB"
+        "sizeLabel": "365 KB"
       },
       {
         "name": "departments.json",
         "localUrl": "/data/departments.json",
-        "kind": "JSON \u00b7 1,549 AGENCIES",
-        "sizeLabel": "1.00 MB"
+        "kind": "JSON \u00b7 1,558 AGENCIES",
+        "sizeLabel": "1.11 MB"
       },
       {
         "name": "sources_methodology.json",
@@ -2125,89 +2258,89 @@
         "name": "annex_agency_acronyms.parquet",
         "dataset": "annex_agency_acronyms",
         "r2Key": "parquet/annex_agency_acronyms.parquet",
-        "rows": 15636,
+        "rows": 16639,
         "columns": 5,
-        "sizeBytes": 78341,
-        "sizeLabel": "0.07 MB",
-        "sha256": "7576dcf4c0b9bfe6303098644a627df428d2f5e556816d7ff7b71fe3882e1f92",
-        "years": "2009\u20132024"
+        "sizeBytes": 80730,
+        "sizeLabel": "0.08 MB",
+        "sha256": "090099fb7514ad730f3dfb760fa7797a091be8f91e50bc97f5564772232e2782",
+        "years": "2009\u20132025"
       },
       {
         "name": "salaries_by_agency.parquet",
         "dataset": "salaries_by_agency",
         "r2Key": "parquet/salaries_by_agency.parquet",
-        "rows": 151826,
+        "rows": 162932,
         "columns": 10,
-        "sizeBytes": 3068653,
-        "sizeLabel": "2.93 MB",
-        "sha256": "64786e8a7550fbbcecd9e16d07823a914e886db600564546e773b3258b08eb08",
-        "years": "2009\u20132024"
+        "sizeBytes": 3387990,
+        "sizeLabel": "3.23 MB",
+        "sha256": "9cac067484dd121e6171f3d724ba010b395dc2ea26c1840670ec755de5c4921b",
+        "years": "2009\u20132025"
       },
       {
         "name": "officials_ranked.parquet",
         "dataset": "officials_ranked",
         "r2Key": "parquet/officials_ranked.parquet",
-        "rows": 131336,
+        "rows": 140899,
         "columns": 9,
-        "sizeBytes": 3453818,
-        "sizeLabel": "3.29 MB",
-        "sha256": "4790ae1aa4a4eac34d62c71b3cc034c1253c7b5828b570cd7a0beb8f010d522e",
-        "years": "2002\u20132024"
+        "sizeBytes": 3932537,
+        "sizeLabel": "3.75 MB",
+        "sha256": "7c05a047f009dbf3c163dde1a1d6674d4611fef7024c345a98c6e1916c2d6493",
+        "years": "2002\u20132025"
       },
       {
         "name": "officials_alphabetical.parquet",
         "dataset": "officials_alphabetical",
         "r2Key": "parquet/officials_alphabetical.parquet",
-        "rows": 130157,
+        "rows": 139720,
         "columns": 8,
-        "sizeBytes": 3050525,
-        "sizeLabel": "2.91 MB",
-        "sha256": "8248bb7f70b7e1a4b7d9bd4e5e31aacd34f931c7054166a48c38b096e7c9a7ba",
-        "years": "2009\u20132024"
+        "sizeBytes": 3341670,
+        "sizeLabel": "3.19 MB",
+        "sha256": "1ee6d7dc8b5c34981040eba6bb77abaef4d2c57147b0e14598a05f5dd66e75e7",
+        "years": "2009\u20132025"
       },
       {
         "name": "details_person_summary.parquet",
         "dataset": "details_person_summary",
         "r2Key": "parquet/details_person_summary.parquet",
-        "rows": 130234,
+        "rows": 139797,
         "columns": 24,
-        "sizeBytes": 5614499,
-        "sizeLabel": "5.35 MB",
-        "sha256": "02ed430f814b54e1298d9d0c663c0d4352eede2f83e1adfe3323a4ef3618db7d",
-        "years": "2009\u20132024"
+        "sizeBytes": 6147000,
+        "sizeLabel": "5.86 MB",
+        "sha256": "bf072e480e389c5ce190a63e1786101c6f31136ecfe46c8f7efeea7217c9630c",
+        "years": "2009\u20132025"
       },
       {
         "name": "details_position_breakdown.parquet",
         "dataset": "details_position_breakdown",
         "r2Key": "parquet/details_position_breakdown.parquet",
-        "rows": 155015,
+        "rows": 166632,
         "columns": 30,
-        "sizeBytes": 8556324,
-        "sizeLabel": "8.16 MB",
-        "sha256": "f8e4b05718d2ab9bdcd8821ac45305d2d1a05c412db9b9e9fc55ac41b722b930",
-        "years": "2009\u20132024"
+        "sizeBytes": 9373066,
+        "sizeLabel": "8.94 MB",
+        "sha256": "bee0dcd6461fa352d714ea012df39364f4f655dcac788a21f1b6d39ecb101b45",
+        "years": "2009\u20132025"
       },
       {
         "name": "indirect_benefits_summary.parquet",
         "dataset": "indirect_benefits_summary",
         "r2Key": "parquet/indirect_benefits_summary.parquet",
-        "rows": 6176,
+        "rows": 6878,
         "columns": 12,
-        "sizeBytes": 204372,
-        "sizeLabel": "0.19 MB",
-        "sha256": "3eb8064c276a3d89b2b43abff69674c4de246cedac8361a10090c477b9573f1d",
-        "years": "2015\u20132024"
+        "sizeBytes": 224751,
+        "sizeLabel": "0.21 MB",
+        "sha256": "4d746dc72b87abf12b3ca2430ed393869c65c22a5128a7c2dcb803b4fadb37df",
+        "years": "2015\u20132025"
       },
       {
         "name": "indirect_benefits_details.parquet",
         "dataset": "indirect_benefits_details",
         "r2Key": "parquet/indirect_benefits_details.parquet",
-        "rows": 5041,
+        "rows": 5743,
         "columns": 21,
-        "sizeBytes": 218334,
-        "sizeLabel": "0.21 MB",
-        "sha256": "eb6ed3b10aed549a442db49506ced68950242ca3200268c08f354ec783691efd",
-        "years": "2017\u20132024"
+        "sizeBytes": 243207,
+        "sizeLabel": "0.23 MB",
+        "sha256": "8d173040e6be9bd718a7813a80f99d8a82aab9df5f196249218ca7b0fbe34e36",
+        "years": "2017\u20132025"
       },
       {
         "name": "cy2002_details.parquet",
@@ -2215,32 +2348,32 @@
         "r2Key": "parquet/cy2002_details.parquet",
         "rows": 9582,
         "columns": 13,
-        "sizeBytes": 152972,
+        "sizeBytes": 152896,
         "sizeLabel": "0.15 MB",
-        "sha256": "9ac3c9a6695148f1695f997969d93894dd4a56e5a78ea24ffa1b0c5f7bbe39fd",
+        "sha256": "f4a7d51958396cd39a9aa3f806125e72cdd599dc1f67ff05ab7bd9c04e0cdc89",
         "years": "2002"
       },
       {
         "name": "annex_private_sector.parquet",
         "dataset": "annex_private_sector",
         "r2Key": "parquet/annex_private_sector.parquet",
-        "rows": 6968,
+        "rows": 7668,
         "columns": 8,
-        "sizeBytes": 149912,
-        "sizeLabel": "0.14 MB",
-        "sha256": "f319e73fa5670d25b655c035171862f598ee6cff5134ea64e9f0098e7f276b47",
-        "years": "2010\u20132024"
+        "sizeBytes": 162850,
+        "sizeLabel": "0.16 MB",
+        "sha256": "22a9028f00baf009bb37bb65c732078875b7cddf33c671c41c06f89f2dbeebd0",
+        "years": "2010\u20132025"
       },
       {
         "name": "annex_excluded_agencies.parquet",
         "dataset": "annex_excluded_agencies",
         "r2Key": "parquet/annex_excluded_agencies.parquet",
-        "rows": 232,
+        "rows": 238,
         "columns": 5,
-        "sizeBytes": 9109,
+        "sizeBytes": 9235,
         "sizeLabel": "0.01 MB",
-        "sha256": "7cb36abbb7f21777e5f141d712ac93e5175db30f445ee8c8f36472a13da51bab",
-        "years": "2010\u20132024"
+        "sha256": "9cc13465c4329d1ca2d41a9a389a8a3e4aae160af1732367251beb2c902de12d",
+        "years": "2010\u20132025"
       }
     ],
     "reports": [

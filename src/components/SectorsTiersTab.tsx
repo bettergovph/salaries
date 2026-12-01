@@ -29,8 +29,9 @@ export function SectorsTiersTab({ overview, selectedYear }: Props) {
     return Array.from(byYr.values());
   }, [overview]);
 
+  const latestYr = overview.latestYear ?? 2025;
   const isAll = selectedYear === 'ALL' || selectedYear === 2002;
-  const tierLabel = isAll ? 'All Years (2009–2024)' : `Year ${selectedYear}`;
+  const tierLabel = isAll ? `All Years (2009–${latestYr})` : `Year ${selectedYear}`;
 
   const tiersForYear = useMemo(() => {
     if (isAll) {
@@ -83,7 +84,7 @@ export function SectorsTiersTab({ overview, selectedYear }: Props) {
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Sector Spending Growth (2009–2024)</h2>
+              <h2 className="card-title">Sector Spending Growth (2009–{latestYr})</h2>
               <p className="card-subtitle">Stacked direct compensation across NGAs, GOCCs, Water Districts &amp; SUCs (₱ Billions)</p>
             </div>
           </div>
@@ -152,7 +153,7 @@ export function SectorsTiersTab({ overview, selectedYear }: Props) {
       <div className="card">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Sector / Group Summary (Years 2009–2024 Cumulative)</h2>
+            <h2 className="card-title">Sector / Group Summary (Years 2009–{latestYr} Cumulative)</h2>
             <p className="card-subtitle">Notice GOCCs have a 24.9% zero-pay appointment rate (largely ex-officio board seats)</p>
           </div>
         </div>

@@ -123,7 +123,7 @@ export function useRosaData(selectedYear: SelectedYear, needPeople: boolean) {
   const yearCache = useRef<Map<number, YearDataset>>(new Map());
   const peopleRequested = useRef(false);
 
-  const fetchYear = selectedYear === 'ALL' ? (overview?.latestYear ?? 2024) : selectedYear;
+  const fetchYear = selectedYear === 'ALL' ? (overview?.latestYear ?? 2025) : selectedYear;
 
   useEffect(() => {
     let active = true;

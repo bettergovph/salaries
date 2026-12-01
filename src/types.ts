@@ -65,9 +65,9 @@ export interface RegionSummary {
   agencies: number;
   records: number;
   totalAll: number;
-  total2024: number;
-  avg2024: number | null;
-  median2024: number | null;
+  totalLatest: number;
+  avgLatest: number | null;
+  medianLatest: number | null;
 }
 
 export interface CumulativePerson {
@@ -152,9 +152,9 @@ export interface OverviewData {
   byRegion: RegionSummary[];
   topCumulative: CumulativePerson[];
   topMultiBoard: MultiBoardPerson[];
-  topEme2024: AgencyEmeRecord[];
+  topEmeLatest: AgencyEmeRecord[];
   indirectByAgencyYearly: IndirectAgencyYearly[];
-  indirectTop2024: IndirectRecipient[];
+  indirectTopLatest: IndirectRecipient[];
   privateSectorYearly: PrivateSectorYearly[];
 }
 
@@ -172,9 +172,9 @@ export interface DepartmentRecord {
   medianAll: number;
   maxPay: number;
   topEarnerAll: string;
-  officials2024: number | null;
-  payout2024: number | null;
-  avg2024: number | null;
+  officialsLatest: number | null;
+  payoutLatest: number | null;
+  avgLatest: number | null;
   yoyPct: number | null;
   // [year, officials, total, avg]
   series: [number, number, number, number][];

@@ -159,6 +159,9 @@ def main():
         ORDER BY year, total DESC
     """).fetchdf())
 
+    latest_yr = max(r["year"] for r in by_year)
+    prev_yr = latest_yr - 1
+
     by_region = df_to_records(con.execute(f"""
         SELECT
             region,
@@ -166,9 +169,9 @@ def main():
             COUNT(DISTINCT agency) AS agencies,
             COUNT(*) AS records,
             ROUND(SUM(amount), 2) AS totalAll,
-            ROUND(SUM(CASE WHEN year = 2024 THEN amount ELSE 0 END), 2) AS total2024,
-            ROUND(AVG(CASE WHEN year = 2024 THEN amount END), 2) AS avg2024,
-            ROUND(MEDIAN(CASE WHEN year = 2024 THEN amount END), 2) AS median2024
+            ROUND(SUM(CASE WHEN year = {latest_yr} THEN amount ELSE 0 END), 2) AS totalLatest,
+            ROUND(AVG(CASE WHEN year = {latest_yr} THEN amount END), 2) AS avgLatest,
+            ROUND(MEDIAN(CASE WHEN year = {latest_yr} THEN amount END), 2) AS medianLatest
         FROM '{p}/salaries_by_agency.parquet'
         WHERE region <> ''
         GROUP BY region, sector_group
@@ -229,7 +232,7 @@ def main():
         LIMIT 250
     """).fetchdf())
 
-    top_eme_2024 = df_to_records(con.execute(f"""
+    top_eme_latest = df_to_records(con.execute(f"""
         SELECT
             sector_group AS sector,
             agency_acronym AS acronym,
@@ -241,7 +244,7 @@ def main():
             ROUND(SUM(COALESCE(discretionary_eme, 0)), 2) AS eme,
             ROUND(SUM(COALESCE(total_amount, 0)), 2) AS total
         FROM '{p}/details_position_breakdown.parquet'
-        WHERE year = 2024 AND agency_acronym <> ''
+        WHERE year = {latest_yr} AND agency_acronym <> ''
         GROUP BY sector_group, agency_acronym, agency_name
         ORDER BY eme DESC
         LIMIT 50
@@ -260,7 +263,7 @@ def main():
         ORDER BY year DESC, totalPhp DESC
     """).fetchdf())
 
-    indirect_top_2024 = df_to_records(con.execute(f"""
+    indirect_top_latest = df_to_records(con.execute(f"""
         SELECT
             rank_no AS rank, name, mother_unit AS unit, agency_name AS agency,
             ROUND(COALESCE(provident_fund_peso, 0), 2) AS providentPhp,
@@ -272,7 +275,7 @@ def main():
             ROUND(COALESCE(total_usd, 0), 2) AS totalUsd,
             ROUND(COALESCE(grand_total, 0), 2) AS grandTotalPhp
         FROM '{p}/indirect_benefits_details.parquet'
-        WHERE year = 2024
+        WHERE year = {latest_yr}
         ORDER BY grand_total DESC
         LIMIT 100
     """).fetchdf())
@@ -290,7 +293,7 @@ def main():
 
     overview = {
         "years": [r["year"] for r in by_year],
-        "latestYear": max(r["year"] for r in by_year),
+        "latestYear": latest_yr,
         "byYear": by_year,
         "bySector": by_sector,
         "bySectorYearly": by_sector_yearly,
@@ -298,9 +301,9 @@ def main():
         "byRegion": by_region,
         "topCumulative": top_cumulative,
         "topMultiBoard": top_multi_board,
-        "topEme2024": top_eme_2024,
+        "topEmeLatest": top_eme_latest,
         "indirectByAgencyYearly": indirect_by_agency_yearly,
-        "indirectTop2024": indirect_top_2024,
+        "indirectTopLatest": indirect_top_latest,
         "privateSectorYearly": private_sector,
     }
     write_json(overview, os.path.join(out, "overview.json"))
@@ -315,10 +318,10 @@ def main():
         ),
         latest AS (
             SELECT agency,
-                   MAX(CASE WHEN year = 2024 THEN total END) AS payout2024,
-                   MAX(CASE WHEN year = 2023 THEN total END) AS payout2023,
-                   MAX(CASE WHEN year = 2024 THEN officials END) AS officials2024,
-                   MAX(CASE WHEN year = 2024 THEN avg_pay END) AS avg2024
+                   MAX(CASE WHEN year = {latest_yr} THEN total END) AS payoutLatest,
+                   MAX(CASE WHEN year = {prev_yr} THEN total END) AS payoutPrev,
+                   MAX(CASE WHEN year = {latest_yr} THEN officials END) AS officialsLatest,
+                   MAX(CASE WHEN year = {latest_yr} THEN avg_pay END) AS avgLatest
             FROM yr_agg GROUP BY agency
         )
         SELECT
@@ -334,13 +337,13 @@ def main():
             ROUND(MEDIAN(a.amount), 2) AS medianAll,
             ROUND(MAX(a.amount), 2) AS maxPay,
             ARG_MAX(a.name, a.amount) AS topEarnerAll,
-            l.officials2024,
-            ROUND(l.payout2024, 2) AS payout2024,
-            ROUND(l.avg2024, 2) AS avg2024,
-            ROUND(100.0 * (l.payout2024 - l.payout2023) / NULLIF(l.payout2023, 0), 1) AS yoyPct
+            l.officialsLatest,
+            ROUND(l.payoutLatest, 2) AS payoutLatest,
+            ROUND(l.avgLatest, 2) AS avgLatest,
+            ROUND(100.0 * (l.payoutLatest - l.payoutPrev) / NULLIF(l.payoutPrev, 0), 1) AS yoyPct
         FROM '{p}/salaries_by_agency.parquet' a
         LEFT JOIN latest l USING (agency)
-        GROUP BY a.sector_group, a.agency, l.officials2024, l.payout2024, l.payout2023, l.avg2024
+        GROUP BY a.sector_group, a.agency, l.officialsLatest, l.payoutLatest, l.payoutPrev, l.avgLatest
         ORDER BY totalAll DESC
     """).fetchdf())
 

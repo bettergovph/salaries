@@ -59,12 +59,12 @@ TABLE_SPECS = [
     ),
     (
         "indirect_benefits_summary",
-        "Part V-A — Indirect Benefits Summary (PHP Provident Fund & USD Foreign Service Allowances, 2015–2024)",
+        "Part V-A — Indirect Benefits Summary (PHP Provident Fund & USD Foreign Service Allowances, 2015–present)",
         False,
     ),
     (
         "indirect_benefits_details",
-        "Part V-B — Itemized Indirect Benefits by Allowance Type (2017–2024)",
+        "Part V-B — Itemized Indirect Benefits by Allowance Type (2017–present)",
         False,
     ),
     (
@@ -187,12 +187,15 @@ def build_readme(manifest: dict, yearly_stats: list[dict], dropped_tin_rows: dic
 
     total_rows = manifest["total_rows"]
     total_mb = manifest["total_parquet_bytes"] / (1024 * 1024)
+    latest_yr = max(y["year"] for y in yearly_stats)
+    num_editions = len(yearly_stats)
+    by_ds = {e["dataset"]: e["rows"] for e in manifest["files"]}
 
     return f"""---
 license: cc0-1.0
 language:
 - en
-pretty_name: Philippine Commission on Audit (COA) Report on Salaries and Allowances (ROSA), CY 2002 & 2009–2024
+pretty_name: Philippine Commission on Audit (COA) Report on Salaries and Allowances (ROSA), CY 2002 & 2009–{latest_yr}
 tags:
 - government
 - philippines
@@ -209,16 +212,16 @@ configs:
 {configs_yaml}
 ---
 
-# Philippine Government Officials' Salaries — COA Report on Salaries and Allowances (ROSA), CY 2002 & 2009–2024
+# Philippine Government Officials' Salaries — COA Report on Salaries and Allowances (ROSA), CY 2002 & 2009–{latest_yr}
 
-Normalized, strongly typed Apache Parquet tables extracted from **17 annual editions** of the Philippine Commission on Audit (COA) **Report on Salaries and Allowances (ROSA)** covering Calendar Year **2002** and **2009–2024** (**{total_rows:,} total rows** across **11 normalized tables**, {total_mb:.2f} MB compressed).
+Normalized, strongly typed Apache Parquet tables extracted from **{num_editions} annual editions** of the Philippine Commission on Audit (COA) **Report on Salaries and Allowances (ROSA)** covering Calendar Year **2002** and **2009–{latest_yr}** (**{total_rows:,} total rows** across **11 normalized tables**, {total_mb:.2f} MB compressed).
 
 - **Interactive Web Explorer:** [https://salaries.bettergov.ph](https://salaries.bettergov.ph)
 - **Public REST API & MCP Server:** [https://salaries.bettergov.ph/docs](https://salaries.bettergov.ph/docs)
-- **Raw Official COA PDFs (17 PDFs, 177 MB):** [https://salaries-assets.bettergov.ph](https://salaries-assets.bettergov.ph)
+- **Raw Official COA PDFs ({num_editions} PDFs):** [https://salaries-assets.bettergov.ph](https://salaries-assets.bettergov.ph)
 - **Open-Source Extraction Pipeline & Web Code:** [https://github.com/bettergovph/salaries](https://github.com/bettergovph/salaries)
 
-> **Independent and unofficial.** This dataset is maintained by [BetterGov.ph](https://bettergov.ph) as an independent civic open-data extraction from COA's published ROSA PDFs. It is not affiliated with or endorsed by the Commission on Audit. Where COA issued errata outside these 17 PDFs, the official COA publication governs. Inclusion of any official, agency, EME expenditure, CIF allocation, or multi-board appointment does not imply irregularity.
+> **Independent and unofficial.** This dataset is maintained by [BetterGov.ph](https://bettergov.ph) as an independent civic open-data extraction from COA's published ROSA PDFs. It is not affiliated with or endorsed by the Commission on Audit. Where COA issued errata outside these {num_editions} PDFs, the official COA publication governs. Inclusion of any official, agency, EME expenditure, CIF allocation, or multi-board appointment does not imply irregularity.
 
 ## Scope — Senior Officials & Board Members Only
 
@@ -238,10 +241,10 @@ A full machine-readable index with SHA-256 checksums, column names, and dtypes i
 
 ## Left Out for Privacy: Tax Identification Numbers (`tin`)
 
-COA's CY 2010–2014 Part VI Details PDFs printed officials' 9-digit Tax Identification Numbers (TIN) alongside their names (COA discontinued printing TINs starting in CY 2015). To avoid republishing personal tax identifiers in a public analytical dataset:
+COA's CY 2010–2014 and CY 2025 Part VI Details PDFs printed officials' 9-digit Tax Identification Numbers (TIN) alongside their names. To avoid republishing personal tax identifiers in a public analytical dataset:
 
 - The `tin` column has been **dropped** from `details_person_summary` ({dropped_tin_rows['details_person_summary']:,} non-empty values omitted) and `details_position_breakdown` ({dropped_tin_rows['details_position_breakdown']:,} non-empty values omitted).
-- All full and wrapped/truncated TIN suffixes printed next to official names in CY 2010–2014 were stripped during normalization, and every string column across all 11 tables is verified to contain zero TIN patterns prior to release.
+- All full and wrapped/truncated TIN suffixes printed next to official names were stripped during normalization, and every string column across all 11 tables is verified to contain zero TIN patterns prior to release.
 - Every other column and row from COA's published tables is preserved verbatim.
 
 ## Quick Start
@@ -251,7 +254,7 @@ COA's CY 2010–2014 Part VI Details PDFs printed officials' 9-digit Tax Identif
 ```python
 from datasets import load_dataset
 
-# Load the default table (salaries_by_agency: 151,826 rows, 2009–2024)
+# Load the default table (salaries_by_agency: {by_ds['salaries_by_agency']:,} rows, 2009–{latest_yr})
 ds = load_dataset("bettergovph/coa-salaries")
 
 # Or load any specific normalized table by config name
@@ -280,7 +283,7 @@ print(df.head())
 
 ## Coverage by Year
 
-Totals below are from `officials_ranked` (consolidated direct pay per official per year), `salaries_by_agency` (distinct agencies), `details_person_summary` (Confidential & Intelligence Fund in CY 2010 & 2012), and `indirect_benefits_summary` (Part V-A indirect benefits, 2015–2024):
+Totals below are from `officials_ranked` (consolidated direct pay per official per year), `salaries_by_agency` (distinct agencies), `details_person_summary` (Confidential & Intelligence Fund in CY 2010 & 2012), and `indirect_benefits_summary` (Part V-A indirect benefits, 2015–{latest_yr}):
 
 | Year | Officials (`officials_ranked`) | Agencies (`salaries_by_agency`) | Total Direct Pay (PHP) | CIF (PHP) | Indirect Benefits (PHP) |
 | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -288,13 +291,13 @@ Totals below are from `officials_ranked` (consolidated direct pay per official p
 
 ## Before You Compare Years — Known COA Source Quirks
 
-- **CY 2003–2008 are not published online by COA:** Only CY 2002 and CY 2009–2024 are available from COA's ROSA archive. Note that CY 2002 publishes Ranked Totals (`officials_ranked`) and Itemized Details (`cy2002_details`) only, with no Part II agency grouping.
-- **Unique officials vs. agency-role rows:** Officials sitting on multiple governing boards appear once per agency in `salaries_by_agency` (151,826 role records) and `details_position_breakdown` (155,015 position rows), and once as a consolidated person per year in `officials_ranked` (131,336 rows) and `details_person_summary` (130,234 rows). Do not sum `salaries_by_agency` and `officials_ranked` together.
+- **CY 2003–2008 are not published online by COA:** Only CY 2002 and CY 2009–{latest_yr} are available from COA's ROSA archive. Note that CY 2002 publishes Ranked Totals (`officials_ranked`) and Itemized Details (`cy2002_details`) only, with no Part II agency grouping.
+- **Unique officials vs. agency-role rows:** Officials sitting on multiple governing boards appear once per agency in `salaries_by_agency` ({by_ds['salaries_by_agency']:,} role records) and `details_position_breakdown` ({by_ds['details_position_breakdown']:,} position rows), and once as a consolidated person per year in `officials_ranked` ({by_ds['officials_ranked']:,} rows) and `details_person_summary` ({by_ds['details_person_summary']:,} rows). Do not sum `salaries_by_agency` and `officials_ranked` together.
 - **Zero-pay (`₱0.00`) records:** Represent non-compensated or ex-officio board seats explicitly reported by COA.
 - **CY 2010 & CY 2012 Confidential & Intelligence Fund (CIF) column:** Only CY 2010 and CY 2012 Part VI Details include a `CONFIDENTIAL/ INTELLEGENCE FUND` column (`confidential_intelligence_fund`), totalling ₱420.68M across 36 officials in CY 2010 (including PAGCOR Chairman Efraim C. Genuino's ₱283.25M CIF out of ₱287.46M total on p. 582 of `CY-2010.pdf`) and ₱2.52M across 9 officials in CY 2012.
 - **CY 2009 granular allowances:** CY 2009 broke allowances into 6 sub-columns (`per_diem_2009`, `honorarium_2009`, `rata_2009`, `amelioration_2009`, `clothing_2009`, `medical_2009`). Those raw columns are preserved in `details_person_summary` / `details_position_breakdown` and also rolled up into `allowances` for cross-year comparability.
 - **CY 2022 & CY 2023 Part V-B Indirect Benefits PDF column omission:** COA's printed Part V-B table (`indirect_benefits_details`) mislabeled the USD overseas allowance column as Peso in 2022–2023, omitting ~₱349M–₱372M of USD overseas allowances that remain intact in Part V-A (`indirect_benefits_summary`). Use `indirect_benefits_summary` for authoritative annual Indirect Benefits totals.
-- **Pre-2012 cross-part variances:** Before COA adopted `ROSAS-WEB` in CY 2012, minor variances (0.20%–4.81%) exist inside COA's own printed PDFs between Part II, Part IV, and Part VI. From CY 2012–2024, all parts reconcile within 0.00%–0.02%.
+- **Pre-2012 cross-part variances:** Before COA adopted `ROSAS-WEB` in CY 2012, minor variances (0.20%–4.81%) exist inside COA's own printed PDFs between Part II, Part IV, and Part VI. From CY 2012–{latest_yr}, all parts reconcile within 0.00%–0.02%.
 
 ## License & Attribution
 

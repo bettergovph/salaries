@@ -19,8 +19,9 @@ interface Props {
 
 export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
   const [ibQuery, setIbQuery] = useState('');
+  const latestYr = overview.latestYear ?? 2025;
   const isAllIb = selectedYear === 'ALL' || selectedYear < 2015;
-  const ibLabel = isAllIb ? 'All Years (2015–2024)' : `Year ${selectedYear}`;
+  const ibLabel = isAllIb ? `All Years (2015–${latestYr})` : `Year ${selectedYear}`;
 
   const ibByAgencyForYear = useMemo(() => {
     if (isAllIb) {
@@ -67,9 +68,9 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
     [overview]
   );
 
-  const filteredIb2024 = useMemo(() => {
+  const filteredIbLatest = useMemo(() => {
     const q = ibQuery.trim().toLowerCase();
-    return overview.indirectTop2024.filter(
+    return overview.indirectTopLatest.filter(
       (r) =>
         !q ||
         r.name.toLowerCase().includes(q) ||
@@ -85,7 +86,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Top 12 Agencies by Discretionary &amp; EME Spend (Year 2024)</h2>
+              <h2 className="card-title">Top 12 Agencies by Discretionary &amp; EME Spend (Year {latestYr})</h2>
               <p className="card-subtitle">Extraordinary and Miscellaneous Expenses in ₱ Millions</p>
             </div>
           </div>
@@ -93,7 +94,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 layout="vertical"
-                data={overview.topEme2024.slice(0, 12).map((e) => ({
+                data={overview.topEmeLatest.slice(0, 12).map((e) => ({
                   name: e.acronym || e.agency.slice(0, 18),
                   emeM: Number((e.eme / 1e6).toFixed(2)),
                 }))}
@@ -115,7 +116,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Indirect Benefits Total Trend (2015–2024)</h2>
+              <h2 className="card-title">Indirect Benefits Total Trend (2015–{latestYr})</h2>
               <p className="card-subtitle">Provident Fund, Foreign Service Allowances (Overseas/Quarters/Post) in ₱ Millions</p>
             </div>
           </div>
@@ -140,7 +141,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
       <div className="card">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Discretionary &amp; EME Leaders — Year 2024</h2>
+            <h2 className="card-title">Discretionary &amp; EME Leaders — Year {latestYr}</h2>
             <p className="card-subtitle">Agencies ranked by total Discretionary and Extraordinary &amp; Miscellaneous Expenses</p>
           </div>
         </div>
@@ -159,7 +160,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
               </tr>
             </thead>
             <tbody>
-              {overview.topEme2024.slice(0, 20).map((e) => (
+              {overview.topEmeLatest.slice(0, 20).map((e) => (
                 <tr key={e.acronym}>
                   <td>
                     <div className="cell-primary">{e.agency}</div>
@@ -226,11 +227,11 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
         </div>
       </div>
 
-      {/* Top 100 Indirect Benefits Recipients CY 2024 */}
+      {/* Top 100 Indirect Benefits Recipients Latest Year */}
       <div className="card">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Top 100 Indirect Benefits Recipients — Year 2024</h2>
+            <h2 className="card-title">Top 100 Indirect Benefits Recipients — Year {latestYr}</h2>
             <p className="card-subtitle">Itemized Provident Fund (PHP) and Foreign Service Allowances (USD)</p>
           </div>
         </div>
@@ -260,7 +261,7 @@ export function ComponentsIndirectTab({ overview, selectedYear }: Props) {
               </tr>
             </thead>
             <tbody>
-              {filteredIb2024.slice(0, 50).map((r, i) => (
+              {filteredIbLatest.slice(0, 50).map((r, i) => (
                 <tr key={`${r.rank}-${r.name}-${i}`}>
                   <td className="mono" style={{ color: '#64748b' }}>
                     {r.rank ?? i + 1}

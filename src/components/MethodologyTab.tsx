@@ -57,7 +57,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
       <section id="meth-documents" className="ed-section ed-prose">
         <div className="ed-section-head">
           <p className="ed-section-eyebrow">DOCUMENTS AND COVERAGE</p>
-          <h2 className="ed-section-title">What is included in this 16-year dataset (2009–2024)</h2>
+          <h2 className="ed-section-title">What is included in this 17-year dataset (2009–2025)</h2>
           <p className="ed-section-dek">
             Every figure in this explorer comes from the Commission on Audit&rsquo;s annual Report on Salaries and Allowances (ROSA), which publishes compensation received by principal officers and governing board members across Philippine national agencies, GOCCs, water districts, and state universities.
           </p>
@@ -68,19 +68,19 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
             <tr>
               <th>Reports Covered</th>
               <td>
-                <strong>{data.summary.totalPdfs} published annual PDFs:</strong> Year 2009 through Year 2024 ({fmtInt(data.summary.totalPdfPages)} pages, {data.summary.totalPdfSizeLabel}).
+                <strong>{data.summary.totalPdfs} published annual PDFs:</strong> Year 2009 through Year 2025 ({fmtInt(data.summary.totalPdfPages)} pages, {data.summary.totalPdfSizeLabel}).
               </td>
             </tr>
             <tr>
               <th>COA Report Parts</th>
               <td>
-                Part II (List by Agency &amp; Sector), Part III (Alphabetical Summary), Part IV (Ranked Highest-to-Lowest), Part V-A &amp; V-B (Indirect Benefits, 2015–2024), Part VI (Itemized Details of Salaries &amp; Allowances), plus Annexes (Acronyms, Private Sector Representatives, Excluded Agencies).
+                Part II (List by Agency &amp; Sector), Part III (Alphabetical Summary), Part IV (Ranked Highest-to-Lowest), Part V-A &amp; V-B (Indirect Benefits, 2015–2025), Part VI (Itemized Details of Salaries &amp; Allowances), plus Annexes (Acronyms, Private Sector Representatives, Excluded Agencies).
               </td>
             </tr>
             <tr>
               <th>Each Row</th>
               <td>
-                One official-year record in Parts III/IV/VI (<code className="ed-code">131,336</code> total official-year records), or one agency-role appointment in Part II (<code className="ed-code">151,826</code> agency-role rows). Every row retains its exact 1-based <code className="ed-code">source_page</code>.
+                One official-year record in Parts III/IV/VI (<code className="ed-code">140,899</code> total official-year records), or one agency-role appointment in Part II (<code className="ed-code">162,932</code> agency-role rows). Every row retains its exact 1-based <code className="ed-code">source_page</code>.
               </td>
             </tr>
             <tr>
@@ -105,7 +105,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
 
         <ul>
           <li>
-            <strong>Native PDF text extraction (14 of 16 PDFs):</strong> Years 2009–2019 and Years 2022–2024 embed clean native text layers extracted via <code className="ed-code">pdfplumber</code> (<code className="ed-code">python/extract_tables.py</code>) using header-box, full-grid, and borderless annex table detectors.
+            <strong>Native PDF text extraction (15 of 17 PDFs):</strong> Years 2009–2019 and Years 2022–2025 embed clean native text layers extracted via <code className="ed-code">pdfplumber</code> (<code className="ed-code">python/extract_tables.py</code>) using header-box, full-grid, and borderless annex table detectors.
           </li>
           <li>
             <strong>Custom Type3 font decoder for Year 2020 &amp; Year 2021:</strong> Those two editions embed Type3 fonts without <code className="ed-code">/ToUnicode</code> CMaps, causing standard PDF readers to emit garbled <code className="ed-code">(cid:N)</code> tokens. <code className="ed-code">python/type3_decoder.py</code> hashes every glyph&rsquo;s vector <code className="ed-code">CharProcs</code> stream into a deterministic 167-glyph SHA-256 lookup table, yielding <strong>0 <code className="ed-code">(cid:...)</code> cells across all {fmtInt(data.summary.totalCsvRows)} extracted CSV rows</strong>.
@@ -140,10 +140,10 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
             <strong>Position tier taxonomy:</strong> Raw position titles are mapped into standardized executive and board tiers (Cabinet/Department Heads, Undersecretaries/Assistant Secretaries, GOCC CEOs/Presidents, Board Chairs &amp; Members, Judicial/Constitutional Officers, University Presidents, Water District General Managers, etc.) while preserving the verbatim <code className="ed-code">position</code> text.
           </li>
           <li>
-            <strong>Longitudinal person linkage:</strong> Multi-year cumulative totals (2009–2024) link records across years via COA-published Tax Identification Numbers (TIN) where present and normalized uppercase names (<code className="ed-code">LAST, FIRST MIDDLE</code>).
+            <strong>Longitudinal person linkage:</strong> Multi-year cumulative totals (2009–2025) link records across years via COA-published Tax Identification Numbers (TIN) where present and normalized uppercase names (<code className="ed-code">LAST, FIRST MIDDLE</code>).
           </li>
           <li>
-            <strong>Direct compensation identity:</strong> For every Year 2009–2024 Part VI detail block, direct compensation reconciles across COA&rsquo;s standard component columns:
+            <strong>Direct compensation identity:</strong> For every Year 2009–2025 Part VI detail block, direct compensation reconciles across COA&rsquo;s standard component columns:
           </li>
         </ul>
 
@@ -291,7 +291,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
               value={yearFilter}
               onChange={(e) => setYearFilter(e.target.value)}
             >
-              <option value="ALL">All 16 Years</option>
+              <option value="ALL">All 17 Years</option>
               {years.map((yr) => (
                 <option key={yr} value={String(yr)}>
                   Year {yr}
@@ -372,7 +372,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
           <p className="ed-section-eyebrow">LIMITS AND KNOWN ANOMALIES</p>
           <h2 className="ed-section-title">Where the numbers require careful reading</h2>
           <p className="ed-section-dek">
-            Cross-checking 17 years of official COA PDFs surfaced several structural quirks in the published reports themselves. We preserve the published figures verbatim and document each anomaly below.
+            Cross-checking 18 years of official COA PDFs surfaced several structural quirks in the published reports themselves. We preserve the published figures verbatim and document each anomaly below.
           </p>
         </div>
 
@@ -381,16 +381,16 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
             <strong>Year 2022 &amp; Year 2023 Part V-B Indirect Benefits Details column omission (COA source PDF):</strong> In both Year 2022 and Year 2023, COA&rsquo;s printed Part V-B table used the heading <code className="ed-code">OVERSEAS ALLOWANCE (PESO)</code> instead of <code className="ed-code">OVERSEAS ALLOWANCE (US DOLLAR)</code>, omitting roughly ₱349M–₱372M (~36%) of USD overseas allowances from Part V-B while keeping them intact in Part V-A Indirect Summary (COA restored the USD column in Year 2024, where Part V-A and Part V-B match to the exact centavo). Accordingly, this explorer uses <strong>Part V-A Indirect Summary</strong> as the authoritative source for annual and agency Indirect Benefits totals.
           </li>
           <li>
-            <strong>Year 2009 &amp; Year 2011 pre-ROSAS-WEB cross-part variances:</strong> Before COA automated report generation via its <code className="ed-code">ROSAS-WEB</code> platform in Year 2012, minor variances existed inside COA&rsquo;s own PDFs between Part II, Part IV, and Part VI (0.20%–4.81%). From Year 2012 through Year 2024, Part II, Part III, Part IV, and Part VI reconcile to within 0.00%–0.02%.
+            <strong>Year 2009 &amp; Year 2011 pre-ROSAS-WEB cross-part variances:</strong> Before COA automated report generation via its <code className="ed-code">ROSAS-WEB</code> platform in Year 2012, minor variances existed inside COA&rsquo;s own PDFs between Part II, Part IV, and Part VI (0.20%–4.81%). From Year 2012 through Year 2025, Part II, Part III, Part IV, and Part VI reconcile to within 0.00%–0.02%.
           </li>
           <li>
             <strong>Year 2010 &amp; Year 2012 Confidential &amp; Intelligence Fund (CIF) column and Year 2010 outlier (₱287.46M):</strong> Only the Year 2010 and Year 2012 COA ROSA Part VI Details tables include a dedicated <code className="ed-code">CONFIDENTIAL/ INTELLEGENCE FUND</code> column (totalling ₱420.68M across 36 officials in Year 2010 and ₱2.52M across 9 officials in Year 2012). The highest single-year record in the archive (₱287,457,717.27 in Year 2010, page 582 of <code className="ed-code">CY-2010.pdf</code>) reflects ₱283,254,410.30 recorded under that column alongside ₱4,203,306.97 in regular direct pay and EME. We preserve COA&rsquo;s published figures verbatim and display CIF explicitly in the itemized breakdown.
           </li>
           <li>
-            <strong>Year 2002 structure:</strong> Year 2002 publishes Ranked Totals and Itemized Details only (no Part II by-agency grouping), so agency-level aggregations span Years 2009–2024.
+            <strong>Year 2002 structure:</strong> Year 2002 publishes Ranked Totals and Itemized Details only (no Part II by-agency grouping), so agency-level aggregations span Years 2009–2025.
           </li>
           <li>
-            <strong>Unique officials vs. agency-role records:</strong> Officials sitting on multiple governing boards appear once per agency in Part II (role records = <code className="ed-code">151,826</code>) and once as a consolidated person in Part IV Ranked (official-year records = <code className="ed-code">131,336</code>). Zero-pay (<code className="ed-code">₱0.00</code>) records reflect non-compensated or ex-officio board seats reported by COA.
+            <strong>Unique officials vs. agency-role records:</strong> Officials sitting on multiple governing boards appear once per agency in Part II (role records = <code className="ed-code">162,932</code>) and once as a consolidated person in Part IV Ranked (official-year records = <code className="ed-code">140,899</code>). Zero-pay (<code className="ed-code">₱0.00</code>) records reflect non-compensated or ex-officio board seats reported by COA.
           </li>
         </ul>
       </section>
@@ -408,7 +408,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
             <strong>Independent civic project:</strong> This explorer is maintained as an independent open-data resource by BetterGov.ph. It is not affiliated with or endorsed by the Commission on Audit (COA).
           </p>
           <p>
-            <strong>Reconciliation is not a legal audit:</strong> Automated checks confirm faithful extraction from COA&rsquo;s published PDFs into Parquet and Web JSON. Where COA itself issued errata or later amendments outside these 17 PDFs, the official COA publication governs.
+            <strong>Reconciliation is not a legal audit:</strong> Automated checks confirm faithful extraction from COA&rsquo;s published PDFs into Parquet and Web JSON. Where COA itself issued errata or later amendments outside these 18 PDFs, the official COA publication governs.
           </p>
           <p>
             <strong>No allegations:</strong> Inclusion of any official, agency, EME expenditure, or multi-board appointment does not imply irregularity. Users should inspect the itemized Part VI breakdown and the linked source PDF page before drawing conclusions.
@@ -427,7 +427,7 @@ export function MethodologyTab({ data, onOpenSources, onOpenOverview, onOpenYear
           }}
         >
           <button type="button" className="btn" onClick={onOpenOverview}>
-            <ArrowLeft size={14} /> Global Overview (2009–2024)
+            <ArrowLeft size={14} /> Global Overview (2009–2025)
           </button>
           <button type="button" className="btn btn-primary" onClick={onOpenSources}>
             Data Sources &amp; PDF Downloads <ExternalLink size={14} />

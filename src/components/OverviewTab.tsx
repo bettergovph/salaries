@@ -40,9 +40,11 @@ export function OverviewTab({
     const totalOfficials = overview.byYear.reduce((acc, y) => acc + (y.officials || 0), 0);
     const totalIb = overview.byYear.reduce((acc, y) => acc + (y.ibTotal || 0), 0);
     const y2009 = overview.byYear.find((y) => y.year === 2009);
-    const y2024 = overview.byYear.find((y) => y.year === 2024);
+    const latestYr = overview.latestYear ?? 2025;
+    const yLatest = overview.byYear.find((y) => y.year === latestYr) ?? overview.byYear[overview.byYear.length - 1];
+    const span = y2009 && yLatest ? Math.max(1, yLatest.year - y2009.year) : 16;
     const cagr =
-      y2009 && y2024 ? (Math.pow(y2024.total / y2009.total, 1 / 15) - 1) * 100 : null;
+      y2009 && yLatest ? (Math.pow(yLatest.total / y2009.total, 1 / span) - 1) * 100 : null;
     const topCum = overview.topCumulative[0] ?? null;
     const topRegular = overview.topCumulative[1] ?? null;
     return {
@@ -51,7 +53,8 @@ export function OverviewTab({
       totalIb,
       avgAnnual: total / Math.max(1, overview.byYear.length),
       cagr,
-      y2024Total: y2024?.total ?? 0,
+      latestYear: yLatest?.year ?? latestYr,
+      latestTotal: yLatest?.total ?? 0,
       topCum,
       topRegular,
     };
@@ -126,9 +129,9 @@ export function OverviewTab({
           <div className="kpi-value">{fmtPhpCompact(allStats.total)}</div>
           <div className="kpi-sub">
             {allStats.cagr !== null && (
-              <span className="delta-up">+{allStats.cagr.toFixed(1)}% CAGR (09–24)</span>
+              <span className="delta-up">+{allStats.cagr.toFixed(1)}% CAGR (09–{String(allStats.latestYear).slice(-2)})</span>
             )}
-            <span>· + {fmtPhpCompact(allStats.totalIb)} indirect (15–24)</span>
+            <span>· + {fmtPhpCompact(allStats.totalIb)} indirect (15–{String(allStats.latestYear).slice(-2)})</span>
           </div>
         </div>
 
@@ -151,13 +154,13 @@ export function OverviewTab({
           </div>
           <div className="kpi-value">{fmtPhpCompact(allStats.avgAnnual)}</div>
           <div className="kpi-sub">
-            <span>Peak year (Year 2024): {fmtPhpCompact(allStats.y2024Total)}</span>
+            <span>Peak year (Year {allStats.latestYear}): {fmtPhpCompact(allStats.latestTotal)}</span>
           </div>
         </div>
 
         <div className="kpi-card">
           <div className="kpi-header">
-            <span>Top Multi-Year Earner (09–24)</span>
+            <span>Top Multi-Year Earner (09–{String(allStats.latestYear).slice(-2)})</span>
             <Award size={16} color="#b8893a" />
           </div>
           <div className="kpi-value">{fmtPhpCompact(allStats.topRegular?.total ?? allStats.topCum?.total)}</div>
@@ -304,7 +307,7 @@ export function OverviewTab({
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Total Reported Compensation (2009–2024)</h2>
+              <h2 className="card-title">Total Reported Compensation (2009–{allStats.latestYear})</h2>
               <p className="card-subtitle">Annual direct compensation in PHP billions — click any year to inspect its report</p>
             </div>
           </div>
@@ -354,7 +357,7 @@ export function OverviewTab({
         <div className="card">
           <div className="card-header">
             <div>
-              <h2 className="card-title">Pay Mix Evolution (2009–2024)</h2>
+              <h2 className="card-title">Pay Mix Evolution (2009–{allStats.latestYear})</h2>
               <p className="card-subtitle">Basic Salary vs. Allowances/PERA vs. Bonuses vs. Discretionary/EME &amp; CIF (₱ Billions)</p>
             </div>
           </div>
@@ -394,7 +397,7 @@ export function OverviewTab({
       <div className="card">
         <div className="card-header">
           <div>
-            <h2 className="card-title">Sector Distribution (All Years 2009–2024)</h2>
+            <h2 className="card-title">Sector Distribution (All Years 2009–{allStats.latestYear})</h2>
             <p className="card-subtitle">Cumulative share of reported compensation across Philippine government sectors</p>
           </div>
           <button className="btn" onClick={() => onJumpTab('sectors')}>
@@ -457,7 +460,7 @@ export function OverviewTab({
             <div>
               <h2 className="card-title">
                 <Building2 size={15} style={{ verticalAlign: -2, marginRight: 6 }} />
-                Top 10 Agencies — All Years (2009–2024)
+                Top 10 Agencies — All Years (2009–{allStats.latestYear})
               </h2>
               <p className="card-subtitle">Click any agency to inspect its multi-year trend &amp; roster</p>
             </div>
@@ -516,7 +519,7 @@ export function OverviewTab({
             <div>
               <h2 className="card-title">
                 <Award size={15} style={{ verticalAlign: -2, marginRight: 6 }} />
-                Top 10 Cumulative Earners (2009–2024)
+                Top 10 Cumulative Earners (2009–{allStats.latestYear})
               </h2>
               <p className="card-subtitle">Multi-year cumulative totals matched by TIN &amp; name</p>
             </div>

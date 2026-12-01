@@ -188,7 +188,7 @@ export function DepartmentPage({
             <TrendingUp size={16} color="#4a6b5a" />
           </div>
           <div className="kpi-value">
-            {fmtPhpCompact(activeSeriesEntry ? activeSeriesEntry[2] : department.payout2024)}
+            {fmtPhpCompact(activeSeriesEntry ? activeSeriesEntry[2] : department.payoutLatest)}
           </div>
           <div className="kpi-sub">
             {activeYoy !== null ? (
@@ -206,7 +206,7 @@ export function DepartmentPage({
             <span>Officials Reported (Year {effectiveYear})</span>
             <Users size={16} color="#08286e" />
           </div>
-          <div className="kpi-value">{fmtInt(activeSeriesEntry ? activeSeriesEntry[1] : department.officials2024)}</div>
+          <div className="kpi-value">{fmtInt(activeSeriesEntry ? activeSeriesEntry[1] : department.officialsLatest)}</div>
           <div className="kpi-sub">
             <span>All-years median: {fmtPhpCompact(department.medianAll)}</span>
           </div>

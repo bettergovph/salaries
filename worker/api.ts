@@ -26,7 +26,7 @@ export const SITE_ORIGIN = 'https://salaries.bettergov.ph';
 export const R2_ORIGIN = 'https://salaries-assets.bettergov.ph';
 export const YEARS = [
   2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016,
-  2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024,
+  2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,
 ] as const;
 
 export const COVERAGE_DISCLAIMER =
@@ -107,9 +107,9 @@ interface DeptRecord {
   medianAll: number;
   maxPay: number;
   topEarnerAll: string;
-  officials2024: number | null;
-  payout2024: number | null;
-  avg2024: number | null;
+  officialsLatest: number | null;
+  payoutLatest: number | null;
+  avgLatest: number | null;
   yoyPct: number | null;
   series: [number, number, number, number][];
 }
@@ -161,9 +161,9 @@ interface OverviewPayload {
   byRegion: Array<Record<string, unknown> & { region: string; sector: string }>;
   topCumulative: Array<Record<string, unknown>>;
   topMultiBoard: Array<Record<string, unknown> & { year: number }>;
-  topEme2024: Array<Record<string, unknown>>;
+  topEmeLatest: Array<Record<string, unknown>>;
   indirectByAgencyYearly: Array<Record<string, unknown> & { year: number }>;
-  indirectTop2024: Array<Record<string, unknown> & { name: string; unit: string; agency: string }>;
+  indirectTopLatest: Array<Record<string, unknown> & { name: string; unit: string; agency: string }>;
   privateSectorYearly: Array<Record<string, unknown>>;
 }
 
@@ -267,8 +267,8 @@ async function loadSources(env: Env, origin: string): Promise<SourcesPayload> {
 }
 
 async function loadYear(env: Env, origin: string, year: number): Promise<RawYearPayload> {
-  if (!Number.isInteger(year) || year < 2009 || year > 2024) {
-    throw new ApiError(400, 'invalid_year', `Year must be an integer between 2009 and 2024.`);
+  if (!Number.isInteger(year) || year < 2009 || year > 2025) {
+    throw new ApiError(400, 'invalid_year', `Year must be an integer between 2009 and 2025.`);
   }
   const existing = yearCache.get(year);
   if (existing) return existing;
@@ -318,8 +318,8 @@ function cleanYearOpt(val: unknown): number | null {
     return null;
   }
   const n = Number(val);
-  if (!Number.isInteger(n) || n < 2009 || n > 2024) {
-    throw new ApiError(400, 'invalid_year', 'year must be an integer between 2009 and 2024.');
+  if (!Number.isInteger(n) || n < 2009 || n > 2025) {
+    throw new ApiError(400, 'invalid_year', 'year must be an integer between 2009 and 2025.');
   }
   return n;
 }
@@ -425,7 +425,7 @@ export async function searchPeople(env: Env, origin: string, params: SearchPeopl
         limit,
         offset,
         has_more: false,
-        years_covered: [2009, 2024],
+        years_covered: [2009, 2025],
         disclaimer: COVERAGE_DISCLAIMER,
       },
       data: [],
@@ -690,8 +690,8 @@ export async function searchDirectory(env: Env, origin: string, params: SearchDi
         median_pay_php: d.medianAll,
         max_pay_all_time_php: d.maxPay,
         top_earner_all_time: d.topEarnerAll,
-        payout_2024_php: d.payout2024,
-        officials_2024: d.officials2024,
+        payout_latest_php: d.payoutLatest,
+        officials_latest: d.officialsLatest,
         yoy_pct: d.yoyPct,
       };
     })
@@ -808,8 +808,8 @@ export async function getAgency(
       median_all_years_php: dept.medianAll,
       max_individual_pay_php: dept.maxPay,
       top_earner_all_time: dept.topEarnerAll,
-      payout_2024_php: dept.payout2024,
-      officials_2024: dept.officials2024,
+      payout_latest_php: dept.payoutLatest,
+      officials_latest: dept.officialsLatest,
       yoy_pct: dept.yoyPct,
       yearly_series: dept.series
         .slice()
@@ -872,7 +872,7 @@ export async function getYearsList(env: Env, origin: string) {
 }
 
 export async function getYearSummary(env: Env, origin: string, yearInput: number | string, topLimitInput?: number | string) {
-  const year = clampInt(yearInput, 2024, 2009, 2024, 'year');
+  const year = clampInt(yearInput, 2025, 2009, 2025, 'year');
   const topLimit = clampInt(topLimitInput, 20, 1, 100, 'top_limit');
   const [ov, depts, yd] = await Promise.all([
     loadOverview(env, origin),
@@ -989,7 +989,7 @@ export async function getIndirectBenefits(
     )
     .slice(0, limit);
 
-  const topRecipients2024 = ov.indirectTop2024
+  const topRecipientsLatest = ov.indirectTopLatest
     .filter((r) =>
       !q
         ? true
@@ -1002,13 +1002,14 @@ export async function getIndirectBenefits(
   return {
     meta: {
       year: year ?? 'ALL',
+      latest_year: ov.latestYear,
       agencies_returned: agencies.length,
-      recipients_2024_returned: topRecipients2024.length,
+      recipients_latest_returned: topRecipientsLatest.length,
       disclaimer: COVERAGE_DISCLAIMER,
     },
     data: {
       by_agency_yearly: agencies,
-      top_recipients_2024: topRecipients2024,
+      top_recipients_latest: topRecipientsLatest,
     },
   };
 }
@@ -1071,7 +1072,7 @@ function apiIndex(origin: string) {
     name: "Philippine Government Officials' Salaries API (COA ROSA)",
     version: '1.0.0',
     description:
-      'Public read-only API over 16 years of Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2024), indexing 40,836 senior government officials and 1,549 agencies. All amounts are exact Philippine Pesos (PHP), gross of tax.',
+      'Public read-only API over 17 years of Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2025), indexing 42,479 senior government officials and 1,558 agencies. All amounts are exact Philippine Pesos (PHP), gross of tax.',
     disclaimer: COVERAGE_DISCLAIMER,
     documentation: `${origin}/docs`,
     openapi: `${origin}/api/v1/openapi.json`,

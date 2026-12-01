@@ -37,14 +37,14 @@ const SERVER_INFO = {
 const PROTOCOL_VERSIONS = ['2025-06-18', '2025-03-26', '2024-11-05'];
 const LATEST_PROTOCOL = PROTOCOL_VERSIONS[0];
 
-const INSTRUCTIONS = `Read-only Philippine Government Officials' Salaries dataset from the Commission on Audit (COA) Annual Report on Salaries and Allowances (ROSA), Years 2009–2024, published by BetterGov.ph (https://salaries.bettergov.ph).
+const INSTRUCTIONS = `Read-only Philippine Government Officials' Salaries dataset from the Commission on Audit (COA) Annual Report on Salaries and Allowances (ROSA), Years 2009–2025, published by BetterGov.ph (https://salaries.bettergov.ph).
 
 CRITICAL COVERAGE NOTICE:
 ${COVERAGE_DISCLAIMER}
 
 Datasets & tools:
-- Global People Directory (40,836 unique officials across 2009–2024): use search_people to find any official by name, agency, acronym, position, tier, sector, or year, then call get_person with their slug for full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, Confidential & Intelligence Fund in 2010/2012, Indirect Benefits), and agency appointments.
-- Global Agency Directory (1,549 NGAs, GOCCs, Water Districts, SUCs): use search_directory to find agencies by name, first letter, sector, region, or year, then call get_agency with its slug for yearly trends and the officials roster for any reported year.
+- Global People Directory (42,479 unique officials across 2009–2025): use search_people to find any official by name, agency, acronym, position, tier, sector, or year, then call get_person with their slug for full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, Confidential & Intelligence Fund in 2010/2012, Indirect Benefits), and agency appointments.
+- Global Agency Directory (1,558 NGAs, GOCCs, Water Districts, SUCs): use search_directory to find agencies by name, first letter, sector, region, or year, then call get_agency with its slug for yearly trends and the officials roster for any reported year.
 - Macro & Analytics: get_overview, get_year_summary, get_sectors_and_tiers, get_regions, get_indirect_benefits, and get_sources_and_audit (with SHA-256 checksums and direct Cloudflare R2 PDF/Parquet URLs at https://salaries-assets.bettergov.ph).
 
 Citation rules:
@@ -63,7 +63,7 @@ const TOOLS: ToolDef[] = [
     name: 'search_people',
     title: 'Search Government Officials (Global People Directory)',
     description:
-      'Search, filter, and sort across all 40,836 Philippine government officials reported in COA ROSA (2009–2024) by name, agency, acronym (e.g. BSP, DFA, DOH), position, tier, sector, initial letter, or year. Returns slugs to pass to get_person.',
+      'Search, filter, and sort across all 42,479 Philippine government officials reported in COA ROSA (2009–2025) by name, agency, acronym (e.g. BSP, DFA, DOH), position, tier, sector, initial letter, or year. Returns slugs to pass to get_person.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -72,7 +72,7 @@ const TOOLS: ToolDef[] = [
         sector: { type: 'string', enum: ['NGAs', 'GOCCs', 'Water Districts', 'SUCs', 'Private Sector'], description: 'Filter by government sector' },
         tier: { type: 'string', description: 'Filter by position tier (e.g. GOCC CEO / President, Board Chair / Member)' },
         agency: { type: 'string', description: 'Substring match on any agency served across career' },
-        year: { type: 'integer', minimum: 2009, maximum: 2024, description: 'Restrict to officials reported in this year and include that year amount & rank' },
+        year: { type: 'integer', minimum: 2009, maximum: 2025, description: 'Restrict to officials reported in this year and include that year amount & rank' },
         hide_zero: { type: 'boolean', description: 'Exclude non-compensated / ₱0.00 ex-officio officials' },
         sort: { type: 'string', enum: ['total', 'avg', 'peak', 'latest', 'years', 'name'], default: 'total' },
         order: { type: 'string', enum: ['desc', 'asc'] },
@@ -90,8 +90,8 @@ const TOOLS: ToolDef[] = [
       type: 'object',
       required: ['slug'],
       properties: {
-        slug: { type: 'string', description: 'Official slug from search_people (e.g. remolona-eli-m-jr)' },
-        year: { type: 'integer', minimum: 2009, maximum: 2024, description: 'Year to inspect itemized pay and appointments (defaults to latest reported year)' },
+        slug: { type: 'string', description: 'Official slug from search_people (e.g. remolona-eli-jr-mendiola)' },
+        year: { type: 'integer', minimum: 2009, maximum: 2025, description: 'Year to inspect itemized pay and appointments (defaults to latest reported year)' },
       },
     },
   },
@@ -99,7 +99,7 @@ const TOOLS: ToolDef[] = [
     name: 'search_directory',
     title: 'Search Departments & Agencies (Global Directory)',
     description:
-      'Search, filter, and sort all 1,549 Philippine government departments, agencies, GOCCs, Water Districts, and SUCs (2009–2024). Returns agency slugs to pass to get_agency.',
+      'Search, filter, and sort all 1,558 Philippine government departments, agencies, GOCCs, Water Districts, and SUCs (2009–2025). Returns agency slugs to pass to get_agency.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -107,7 +107,7 @@ const TOOLS: ToolDef[] = [
         letter: { type: 'string', description: 'Optional first letter of agency name (A–Z)' },
         sector: { type: 'string', enum: ['NGAs', 'GOCCs', 'Water Districts', 'SUCs'] },
         region: { type: 'string', description: 'Region substring (e.g. NCR, REGION IV-A, CAR)' },
-        year: { type: 'integer', minimum: 2009, maximum: 2024, description: 'Return metrics for a specific year instead of all-years cumulative' },
+        year: { type: 'integer', minimum: 2009, maximum: 2025, description: 'Return metrics for a specific year instead of all-years cumulative' },
         min_officials: { type: 'integer', minimum: 1, default: 1 },
         sort: { type: 'string', enum: ['total', 'avg', 'officials', 'max_pay', 'yoy', 'name'], default: 'total' },
         order: { type: 'string', enum: ['desc', 'asc'] },
@@ -126,16 +126,16 @@ const TOOLS: ToolDef[] = [
       required: ['slug'],
       properties: {
         slug: { type: 'string', description: 'Agency slug from search_directory (e.g. bangko-sentral-ng-pilipinas)' },
-        year: { type: 'integer', minimum: 2009, maximum: 2024, description: 'Roster year to inspect (defaults to agency latest reported year)' },
+        year: { type: 'integer', minimum: 2009, maximum: 2025, description: 'Roster year to inspect (defaults to agency latest reported year)' },
         roster_limit: { type: 'integer', minimum: 1, maximum: 500, default: 100 },
       },
     },
   },
   {
     name: 'get_overview',
-    title: 'Get Macro 16-Year Overview (2009–2024)',
+    title: 'Get Macro 17-Year Overview (2009–2025)',
     description:
-      'Get headline totals, annual trends across Years 2009–2024, sector totals, top cumulative earners, and multi-board leaders.',
+      'Get headline totals, annual trends across Years 2009–2025, sector totals, top cumulative earners, and multi-board leaders.',
     inputSchema: {
       type: 'object',
       properties: {},
@@ -145,12 +145,12 @@ const TOOLS: ToolDef[] = [
     name: 'get_year_summary',
     title: 'Get Annual COA ROSA Snapshot for a Year',
     description:
-      'Get total compensation, median/mean/P90 pay, pay component mix, sector breakdown, position tiers, top agencies, top officials, and source PDF URL for a specific year (2009–2024).',
+      'Get total compensation, median/mean/P90 pay, pay component mix, sector breakdown, position tiers, top agencies, top officials, and source PDF URL for a specific year (2009–2025).',
     inputSchema: {
       type: 'object',
       required: ['year'],
       properties: {
-        year: { type: 'integer', minimum: 2009, maximum: 2024 },
+        year: { type: 'integer', minimum: 2009, maximum: 2025 },
         top_limit: { type: 'integer', minimum: 1, maximum: 100, default: 20 },
       },
     },
@@ -163,7 +163,7 @@ const TOOLS: ToolDef[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        year: { type: 'integer', minimum: 2009, maximum: 2024 },
+        year: { type: 'integer', minimum: 2009, maximum: 2025 },
       },
     },
   },
@@ -171,7 +171,7 @@ const TOOLS: ToolDef[] = [
     name: 'get_regions',
     title: 'Get Regional Compensation (Water Districts & SUCs)',
     description:
-      'Get regional compensation totals, Year 2024 averages, and medians for Philippine Water Districts and State Universities & Colleges.',
+      'Get regional compensation totals, Year 2025 averages, and medians for Philippine Water Districts and State Universities & Colleges.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -183,11 +183,11 @@ const TOOLS: ToolDef[] = [
     name: 'get_indirect_benefits',
     title: 'Get Indirect Benefits (Provident Fund & Foreign Service Allowances)',
     description:
-      'Get Part V Indirect Benefits (Provident Fund in PHP and Foreign Service Allowances in USD) by agency across 2015–2024 plus top Year 2024 recipients.',
+      'Get Part V Indirect Benefits (Provident Fund in PHP and Foreign Service Allowances in USD) by agency across 2015–2025 plus top Year 2025 recipients.',
     inputSchema: {
       type: 'object',
       properties: {
-        year: { type: 'integer', minimum: 2015, maximum: 2024 },
+        year: { type: 'integer', minimum: 2015, maximum: 2025 },
         q: { type: 'string', description: 'Optional filter by official or agency name/acronym (e.g. DFA, BSP, GSIS)' },
         limit: { type: 'integer', minimum: 1, maximum: 200, default: 50 },
       },
@@ -197,11 +197,11 @@ const TOOLS: ToolDef[] = [
     name: 'get_sources_and_audit',
     title: 'Get Official COA Source PDFs, R2 Downloads & Cross-Check Audit',
     description:
-      'Get the 16 official COA ROSA PDFs (2009–2024) with SHA-256 fingerprints, direct R2 PDF/Parquet/CSV download URLs, and automated reconciliation cross-checks.',
+      'Get the 17 official COA ROSA PDFs (2009–2025) with SHA-256 fingerprints, direct R2 PDF/Parquet/CSV download URLs, and automated reconciliation cross-checks.',
     inputSchema: {
       type: 'object',
       properties: {
-        year: { type: 'integer', minimum: 2009, maximum: 2024 },
+        year: { type: 'integer', minimum: 2009, maximum: 2025 },
         status: { type: 'string', enum: ['EXACT', 'EXPLAINED', 'WARN'] },
       },
     },

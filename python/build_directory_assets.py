@@ -57,10 +57,10 @@ def main() -> None:
             d.get("sector", ""),
             d.get("region", ""),
             round(float(d.get("totalAll") or 0), 2),
-            round(float(d["payout2024"]), 2) if d.get("payout2024") is not None else None,
-            int(d["officials2024"]) if d.get("officials2024") is not None else None,
+            round(float(d["payoutLatest"]), 2) if d.get("payoutLatest") is not None else None,
+            int(d["officialsLatest"]) if d.get("officialsLatest") is not None else None,
             int(d.get("firstYear") or 2009),
-            int(d.get("lastYear") or 2024),
+            int(d.get("lastYear") or 2025),
             int(d.get("totalRecords") or 0),
         ]
 

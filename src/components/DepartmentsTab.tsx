@@ -121,16 +121,16 @@ export function DepartmentsTab({ departments, selectedYear, onSelectYear, onSele
                 setPage(0);
               }}
             >
-              All Years (2009–2024)
+              All Years (2009–2025)
             </button>
             <button
               className={`pill-btn ${effectiveMode === 'year' ? 'active' : ''}`}
               onClick={() => {
-                if (selectedYear === 'ALL' || selectedYear === 2002) onSelectYear(2024);
+                if (selectedYear === 'ALL' || selectedYear === 2002) onSelectYear(2025);
                 setPage(0);
               }}
             >
-              {typeof selectedYear === 'number' && selectedYear !== 2002 ? `Year ${selectedYear}` : 'Year 2024'}
+              {typeof selectedYear === 'number' && selectedYear !== 2002 ? `Year ${selectedYear}` : 'Year 2025'}
             </button>
           </div>
           <button

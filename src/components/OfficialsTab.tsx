@@ -122,7 +122,7 @@ export function OfficialsTab({
         <Info size={16} className="ed-scope-icon" />
         <div>
           <strong>Officials Directory Scope:</strong> This directory indexes all{' '}
-          <strong>{people ? fmtInt(people.length) : '40,836'} individuals</strong> reported in COA&rsquo;s Report on Salaries and Allowances (2009–2024). COA ROSA covers{' '}
+          <strong>{people ? fmtInt(people.length) : '42,479'} individuals</strong> reported in COA&rsquo;s Report on Salaries and Allowances (2009–2025). COA ROSA covers{' '}
           <strong>mostly senior government officials, principal officers, executives, and governing board members</strong> — not rank-and-file civil servants.
         </div>
       </div>
@@ -138,7 +138,7 @@ export function OfficialsTab({
             </h2>
             <p className="card-subtitle">
               {tab === 'all'
-                ? 'Search every reported government official across all 16 years (2009–2024) by name, agency, acronym, or position — click any name for full history'
+                ? 'Search every reported government official across all 17 years (2009–2025) by name, agency, acronym, or position — click any name for full history'
                 : 'Officials holding 5 or more simultaneous agency or governing board appointments in a single year'}
             </p>
           </div>
@@ -153,7 +153,7 @@ export function OfficialsTab({
                   setPage(0);
                 }}
               >
-                All Officials ({people ? fmtInt(people.length) : '40,836'})
+                All Officials ({people ? fmtInt(people.length) : '42,479'})
               </button>
               <button
                 type="button"
@@ -238,7 +238,7 @@ export function OfficialsTab({
               setPage(0);
             }}
           >
-            <option value="ALL">All Years (2009–2024)</option>
+            <option value="ALL">All Years (2009–2025)</option>
             {yearsDesc.map((yr) => (
               <option key={yr} value={String(yr)}>
                 Year {yr}
@@ -340,7 +340,7 @@ export function OfficialsTab({
           loadingPeople || !people ? (
             <div className="loading-screen" style={{ minHeight: 280 }}>
               <div className="spinner" />
-              <span>Loading all 40,836 government officials...</span>
+              <span>Loading all 42,479 government officials...</span>
             </div>
           ) : filteredPeople.length === 0 ? (
             <div className="card-body">

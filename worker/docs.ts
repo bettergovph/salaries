@@ -9,7 +9,7 @@ const DOCS_HTML = `<!doctype html>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>API &amp; MCP Documentation — COA Salaries &amp; Allowances | BetterGov.ph</title>
-  <meta name="description" content="Public REST API (/api/v1) and stateless Streamable HTTP MCP server (/mcp) for Philippine government officials' salaries (COA ROSA 2009–2024) on BetterGov.ph." />
+  <meta name="description" content="Public REST API (/api/v1) and stateless Streamable HTTP MCP server (/mcp) for Philippine government officials' salaries (COA ROSA 2009–2025) on BetterGov.ph." />
   <link rel="canonical" href="https://salaries.bettergov.ph/docs" />
   <link rel="icon" type="image/svg+xml" href="/logos/bettergov-emblem.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,7 +75,7 @@ const DOCS_HTML = `<!doctype html>
       <div class="eyebrow">BETTERGOV.PH · PUBLIC REST API &amp; MCP SERVER</div>
       <h1>COA Salaries &amp; Allowances API &amp; MCP</h1>
       <p class="lede">
-        Read-only, CORS-open REST API (<code>/api/v1</code>) and stateless Streamable HTTP MCP server (<code>/mcp</code>) over 16 years of audited Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2024).
+        Read-only, CORS-open REST API (<code>/api/v1</code>) and stateless Streamable HTTP MCP server (<code>/mcp</code>) over 17 years of audited Commission on Audit (COA) Reports on Salaries and Allowances (Years 2009–2025).
       </p>
     </div>
   </section>
@@ -122,15 +122,15 @@ const DOCS_HTML = `<!doctype html>
         <tr><th>Tool</th><th>Purpose</th></tr>
       </thead>
       <tbody>
-        <tr><td><code>search_people</code></td><td>Global search across all 40,836 government officials (name, agency, acronym, position, tier, sector, letter, year).</td></tr>
+        <tr><td><code>search_people</code></td><td>Global search across all 42,479 government officials (name, agency, acronym, position, tier, sector, letter, year).</td></tr>
         <tr><td><code>get_person</code></td><td>Full multi-year history, Part VI itemized pay breakdown (Basic, PERA, Allowances, Bonuses, EME, CIF in 2010/2012, Indirect Benefits), and agency appointments.</td></tr>
-        <tr><td><code>search_directory</code></td><td>Global search across all 1,549 NGAs, GOCCs, Water Districts, and SUCs (name, letter, sector, region, year).</td></tr>
-        <tr><td><code>get_agency</code></td><td>Full agency payout trend (2009–2024) plus reported officials roster for a selected year.</td></tr>
-        <tr><td><code>get_overview</code></td><td>Macro 16-year totals, yearly trends, sector distribution, top cumulative earners, and multi-board leaders.</td></tr>
+        <tr><td><code>search_directory</code></td><td>Global search across all 1,558 NGAs, GOCCs, Water Districts, and SUCs (name, letter, sector, region, year).</td></tr>
+        <tr><td><code>get_agency</code></td><td>Full agency payout trend (2009–2025) plus reported officials roster for a selected year.</td></tr>
+        <tr><td><code>get_overview</code></td><td>Macro 17-year totals, yearly trends, sector distribution, top cumulative earners, and multi-board leaders.</td></tr>
         <tr><td><code>get_year_summary</code></td><td>Single-year annual report snapshot (KPIs, pay mix, sectors, tiers, top agencies, top officials, R2 PDF link).</td></tr>
         <tr><td><code>get_sectors_and_tiers</code></td><td>Sector and position-tier compensation benchmarks (all years or single year).</td></tr>
-        <tr><td><code>get_regions</code></td><td>Regional totals, Year 2024 averages, and medians for Water Districts and SUCs.</td></tr>
-        <tr><td><code>get_indirect_benefits</code></td><td>Part V Indirect Benefits (Provident Fund PHP &amp; Foreign Service Allowances USD) by agency and top Year 2024 recipients.</td></tr>
+        <tr><td><code>get_regions</code></td><td>Regional totals, Year 2025 averages, and medians for Water Districts and SUCs.</td></tr>
+        <tr><td><code>get_indirect_benefits</code></td><td>Part V Indirect Benefits (Provident Fund PHP &amp; Foreign Service Allowances USD) by agency and top Year 2025 recipients.</td></tr>
         <tr><td><code>get_sources_and_audit</code></td><td>Official COA PDFs with SHA-256 checksums, R2 Parquet/CSV download links, and automated cross-check ledger.</td></tr>
       </tbody>
     </table>
@@ -143,56 +143,56 @@ const DOCS_HTML = `<!doctype html>
       <tbody>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/people?limit=10"><code>/api/v1/people</code></a></td>
-          <td>Global People Directory (40,836 officials). Params: <code>q</code>, <code>letter</code>, <code>sector</code>, <code>tier</code>, <code>agency</code>, <code>year</code>, <code>hide_zero</code>, <code>sort</code>, <code>order</code>, <code>limit</code>, <code>offset</code>. Alias: <code>/api/v1/officials</code>.</td>
+          <td>Global People Directory (42,479 officials). Params: <code>q</code>, <code>letter</code>, <code>sector</code>, <code>tier</code>, <code>agency</code>, <code>year</code>, <code>hide_zero</code>, <code>sort</code>, <code>order</code>, <code>limit</code>, <code>offset</code>. Alias: <code>/api/v1/officials</code>.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <code>/api/v1/people/{slug}</code></td>
-          <td>Single official profile, multi-year history, itemized Part VI pay breakdown, and appointments. Optional: <code>?year=2024</code>.</td>
+          <td>Single official profile, multi-year history, itemized Part VI pay breakdown, and appointments. Optional: <code>?year=2025</code>.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/directory?limit=10"><code>/api/v1/directory</code></a></td>
-          <td>Global Agency Directory (1,549 agencies). Params: <code>q</code>, <code>letter</code>, <code>sector</code>, <code>region</code>, <code>year</code>, <code>min_officials</code>, <code>sort</code>, <code>order</code>, <code>limit</code>, <code>offset</code>. Aliases: <code>/api/v1/agencies</code>, <code>/api/v1/departments</code>.</td>
+          <td>Global Agency Directory (1,558 agencies). Params: <code>q</code>, <code>letter</code>, <code>sector</code>, <code>region</code>, <code>year</code>, <code>min_officials</code>, <code>sort</code>, <code>order</code>, <code>limit</code>, <code>offset</code>. Aliases: <code>/api/v1/agencies</code>, <code>/api/v1/departments</code>.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/directory/bangko-sentral-ng-pilipinas"><code>/api/v1/directory/{slug}</code></a></td>
-          <td>Single agency profile, multi-year trend, and full officials roster. Optional: <code>?year=2024&amp;roster_limit=100</code>.</td>
+          <td>Single agency profile, multi-year trend, and full officials roster. Optional: <code>?year=2025&amp;roster_limit=100</code>.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/overview"><code>/api/v1/overview</code></a></td>
-          <td>Macro 16-year KPIs, yearly series (2009–2024), sector shares, top earners, and multi-board leaders.</td>
+          <td>Macro 17-year KPIs, yearly series (2009–2025), sector shares, top earners, and multi-board leaders.</td>
         </tr>
         <tr>
-          <td><span class="method">GET</span> <a href="/api/v1/years"><code>/api/v1/years</code></a> &amp; <a href="/api/v1/years/2024"><code>/api/v1/years/{year}</code></a></td>
+          <td><span class="method">GET</span> <a href="/api/v1/years"><code>/api/v1/years</code></a> &amp; <a href="/api/v1/years/2025"><code>/api/v1/years/{year}</code></a></td>
           <td>Annual report summaries and single-year snapshots with direct R2 PDF links.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/sectors"><code>/api/v1/sectors</code></a></td>
-          <td>Sector comparisons and position tier benchmarks (optional <code>?year=2024</code>).</td>
+          <td>Sector comparisons and position tier benchmarks (optional <code>?year=2025</code>).</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/regions"><code>/api/v1/regions</code></a></td>
           <td>Regional breakdown for Water Districts and SUCs (optional <code>?sector=SUCs</code>).</td>
         </tr>
         <tr>
-          <td><span class="method">GET</span> <a href="/api/v1/indirect-benefits?year=2024"><code>/api/v1/indirect-benefits</code></a></td>
-          <td>Provident Fund (PHP) and Foreign Service Allowances (USD) by agency and top Year 2024 recipients.</td>
+          <td><span class="method">GET</span> <a href="/api/v1/indirect-benefits?year=2025"><code>/api/v1/indirect-benefits</code></a></td>
+          <td>Provident Fund (PHP) and Foreign Service Allowances (USD) by agency and top Year 2025 recipients.</td>
         </tr>
         <tr>
           <td><span class="method">GET</span> <a href="/api/v1/sources"><code>/api/v1/sources</code></a></td>
-          <td>16 official COA PDFs (SHA-256 + R2 URLs), Parquet &amp; CSV catalog, and reconciliation cross-checks.</td>
+          <td>17 official COA PDFs (SHA-256 + R2 URLs), Parquet &amp; CSV catalog, and reconciliation cross-checks.</td>
         </tr>
       </tbody>
     </table>
 
     <h2>3. Quick Examples</h2>
-    <pre># Search government officials in BSP for Year 2024
-curl -s "https://salaries.bettergov.ph/api/v1/people?agency=BSP&amp;year=2024&amp;limit=5" | jq
+    <pre># Search government officials in BSP for Year 2025
+curl -s "https://salaries.bettergov.ph/api/v1/people?agency=BSP&amp;year=2025&amp;limit=5" | jq
 
 # Search the global agency directory by sector &amp; first letter
 curl -s "https://salaries.bettergov.ph/api/v1/directory?sector=GOCCs&amp;letter=B&amp;limit=10" | jq
 
-# Fetch Bangko Sentral ng Pilipinas profile + Year 2024 officials roster
-curl -s "https://salaries.bettergov.ph/api/v1/directory/bangko-sentral-ng-pilipinas?year=2024" | jq
+# Fetch Bangko Sentral ng Pilipinas profile + Year 2025 officials roster
+curl -s "https://salaries.bettergov.ph/api/v1/directory/bangko-sentral-ng-pilipinas?year=2025" | jq
 
 # Test MCP tools/list via curl
 curl -s -X POST https://salaries.bettergov.ph/mcp \\

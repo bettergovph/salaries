@@ -19,6 +19,7 @@ interface Props {
 export function RegionsTab({ overview, selectedYear }: Props) {
   const [sectorFilter, setSectorFilter] = useState<'ALL' | 'Water Districts' | 'SUCs'>('ALL');
   const useAll = selectedYear === 'ALL';
+  const latestYr = overview.latestYear ?? 2025;
 
   const rows = useMemo(
     () =>
@@ -30,7 +31,7 @@ export function RegionsTab({ overview, selectedYear }: Props) {
     const map = new Map<string, { region: string; wd: number; suc: number; total: number }>();
     for (const r of rows) {
       const cur = map.get(r.region) ?? { region: r.region, wd: 0, suc: 0, total: 0 };
-      const val = (useAll ? r.totalAll : r.total2024) / 1e6;
+      const val = (useAll ? r.totalAll : r.totalLatest) / 1e6;
       if (r.sector === 'Water Districts') cur.wd += val;
       else cur.suc += val;
       cur.total += val;
@@ -52,7 +53,7 @@ export function RegionsTab({ overview, selectedYear }: Props) {
         <div className="card-header">
           <div>
             <h2 className="card-title">
-              Regional Compensation — {useAll ? 'All Years (2009–2024)' : 'Year 2024'} (Water Districts &amp; SUCs)
+              Regional Compensation — {useAll ? `All Years (2009–${latestYr})` : `Year ${latestYr}`} (Water Districts &amp; SUCs)
             </h2>
             <p className="card-subtitle">COA reports regional groupings for Water Districts and State Universities &amp; Colleges (₱ Millions)</p>
           </div>
@@ -89,7 +90,7 @@ export function RegionsTab({ overview, selectedYear }: Props) {
         <div className="card-header">
           <div>
             <h2 className="card-title">Regional Breakdown Table ({rows.length} region-sector groups)</h2>
-            <p className="card-subtitle">Cumulative 2009–2024 payouts alongside Year 2024 averages &amp; medians</p>
+            <p className="card-subtitle">Cumulative 2009–{latestYr} payouts alongside Year {latestYr} averages &amp; medians</p>
           </div>
         </div>
         <div className="table-wrap">
@@ -100,10 +101,10 @@ export function RegionsTab({ overview, selectedYear }: Props) {
                 <th>Sector</th>
                 <th className="num">Distinct Agencies</th>
                 <th className="num">Role Records</th>
-                <th className="num">2009–2024 Total</th>
-                <th className="num">Year 2024 Total</th>
-                <th className="num">Year 2024 Avg</th>
-                <th className="num">Year 2024 Median</th>
+                <th className="num">2009–{latestYr} Total</th>
+                <th className="num">Year {latestYr} Total</th>
+                <th className="num">Year {latestYr} Avg</th>
+                <th className="num">Year {latestYr} Median</th>
               </tr>
             </thead>
             <tbody>
@@ -118,9 +119,9 @@ export function RegionsTab({ overview, selectedYear }: Props) {
                   <td className="num" style={{ fontWeight: 700 }}>
                     {fmtPhpCompact(r.totalAll)}
                   </td>
-                  <td className="num">{fmtPhpCompact(r.total2024)}</td>
-                  <td className="num">{fmtPhpCompact(r.avg2024)}</td>
-                  <td className="num">{fmtPhpCompact(r.median2024)}</td>
+                  <td className="num">{fmtPhpCompact(r.totalLatest)}</td>
+                  <td className="num">{fmtPhpCompact(r.avgLatest)}</td>
+                  <td className="num">{fmtPhpCompact(r.medianLatest)}</td>
                 </tr>
               ))}
             </tbody>

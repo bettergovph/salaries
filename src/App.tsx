@@ -41,7 +41,7 @@ import { MethodologyTab } from './components/MethodologyTab';
 
 const PRIMARY_TABS = [
   { id: 'overview', label: 'Global Overview', path: '/', icon: BarChart3 },
-  { id: 'year', label: 'By Year', path: '/year/2024', icon: Calendar },
+  { id: 'year', label: 'By Year', path: '/year/2025', icon: Calendar },
   { id: 'departments', label: 'Directory', path: '/agencies', icon: Building2 },
   { id: 'officials', label: 'People', path: '/people', icon: Users },
   { id: 'sectors', label: 'Sectors & Tiers', path: '/sectors', icon: Layers },
@@ -58,7 +58,7 @@ export default function App() {
   const [activeYear, setActiveYear] = useState<number>(() => {
     const init: AppRoute =
       typeof window !== 'undefined' ? parseRoute(window.location.pathname) : { view: 'overview' };
-    return init.view === 'year' ? init.year : 2024;
+    return init.view === 'year' ? init.year : 2025;
   });
   const [yearSubTab, setYearSubTab] = useState<YearSubTab>('summary');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -122,7 +122,7 @@ export default function App() {
   }, [route, people]);
 
   const yearsDesc = useMemo(
-    () => (overview?.years ? overview.years.slice().reverse() : [2024]),
+    () => (overview?.years ? overview.years.slice().reverse() : [2025]),
     [overview]
   );
 
@@ -291,7 +291,7 @@ export default function App() {
     if (route.view === 'departments') {
       return {
         metaLeft: 'COMMISSION ON AUDIT · DIRECTORY',
-        metaRight: `${fmtInt(departments.length || 1549)} AGENCIES · YEARS 2009–2024`,
+        metaRight: `${fmtInt(departments.length || 1558)} AGENCIES · YEARS 2009–2025`,
         title: 'Directory — Departments & Agencies',
         lede: 'Browse dedicated compensation pages for National Government Agencies, GOCCs, Water Districts, and State Universities & Colleges. Figures cover senior officials and governing board members reported in COA ROSA.',
       };
@@ -299,39 +299,39 @@ export default function App() {
     if (route.view === 'officials') {
       return {
         metaLeft: 'COMMISSION ON AUDIT · GOVERNMENT OFFICIALS DIRECTORY',
-        metaRight: `${people ? fmtInt(people.length) : '40,836'} OFFICIALS · YEARS 2009–2024`,
-        title: 'People Directory — Government Officials (2009–2024)',
-        lede: 'Search all government officials reported in COA ROSA across 16 annual reports by name, agency, acronym, position, or sector. Note: COA ROSA covers mostly senior officials, executives, and board members.',
+        metaRight: `${people ? fmtInt(people.length) : '42,479'} OFFICIALS · YEARS 2009–2025`,
+        title: 'People Directory — Government Officials (2009–2025)',
+        lede: 'Search all government officials reported in COA ROSA across 17 annual reports by name, agency, acronym, position, or sector. Note: COA ROSA covers mostly senior officials, executives, and board members.',
       };
     }
     if (route.view === 'sources') {
       return {
-        metaLeft: 'COA ROSA 2009–2024 · DATA SOURCES & DOWNLOADS',
-        metaRight: `${sourcesData?.summary.totalPdfs ?? 16} PUBLISHED PDFS · ${sourcesData?.summary.totalPdfSizeLabel ?? '171.32 MB'} · CLOUDFLARE R2`,
+        metaLeft: 'COA ROSA 2009–2025 · DATA SOURCES & DOWNLOADS',
+        metaRight: `${sourcesData?.summary.totalPdfs ?? 17} PUBLISHED PDFS · ${sourcesData?.summary.totalPdfSizeLabel ?? '182.93 MB'} · CLOUDFLARE R2`,
         title: 'Documents, downloads and where the figures come from',
-        lede: 'These are the 16 official Commission on Audit (COA) PDFs every figure was read from, the SHA-256 fingerprints that prove copy identity, and the open Parquet, CSV, and JSON files behind this portal.',
+        lede: 'These are the 17 official Commission on Audit (COA) PDFs every figure was read from, the SHA-256 fingerprints that prove copy identity, and the open Parquet, CSV, and JSON files behind this portal.',
       };
     }
     if (route.view === 'methodology') {
       return {
-        metaLeft: 'COA ROSA 2009–2024 · METHODOLOGY & AUDIT',
-        metaRight: `${sourcesData?.summary.totalChecks ?? 103} AUTOMATED CROSS-CHECKS · ${sourcesData?.summary.checksWarn ?? 0} WARNINGS`,
+        metaLeft: 'COA ROSA 2009–2025 · METHODOLOGY & AUDIT',
+        metaRight: `${sourcesData?.summary.totalChecks ?? 110} AUTOMATED CROSS-CHECKS · ${sourcesData?.summary.checksWarn ?? 0} WARNINGS`,
         title: 'Methodology, extraction pipeline and cross-checks',
-        lede: 'How tables were extracted from official COA PDFs (including Type3 font decoding for Year 2020–2021), how parts reconcile across all 16 years (2009–2024), and every known anomaly in the official COA source reports.',
+        lede: 'How tables were extracted from official COA PDFs (including Type3 font decoding for Year 2020–2021), how parts reconcile across all 17 years (2009–2025), and every known anomaly in the official COA source reports.',
       };
     }
     return {
       metaLeft: 'COMMISSION ON AUDIT · GLOBAL OVERVIEW · MOSTLY SENIOR OFFICIALS',
-      metaRight: '16 ANNUAL REPORTS · YEARS 2009–2024',
-      title: 'Report on Salaries and Allowances (2009–2024)',
-      lede: 'Explore 16 years of audited compensation for principal officers, executives, and governing board members across National Government Agencies, GOCCs, Water Districts, and SUCs — note that COA ROSA reports mostly senior officials, not rank-and-file employees.',
+      metaRight: '17 ANNUAL REPORTS · YEARS 2009–2025',
+      title: 'Report on Salaries and Allowances (2009–2025)',
+      lede: 'Explore 17 years of audited compensation for principal officers, executives, and governing board members across National Government Agencies, GOCCs, Water Districts, and SUCs — note that COA ROSA reports mostly senior officials, not rank-and-file employees.',
     };
   }, [route.view, activeDepartment, activePerson, activeYear, departments.length, people, sourcesData]);
 
   // Keep <title>, <meta description>, and canonical link in sync for SEO & sharing
   useEffect(() => {
     const path = routeToPath(route);
-    let title = 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2024)';
+    let title = 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2025)';
     if (route.view === 'department' && activeDepartment) {
       title = `${activeDepartment.agency} — Salaries & Allowances (${activeDepartment.firstYear}–${activeDepartment.lastYear}) | BetterGov.ph`;
     } else if (route.view === 'person' && activePerson) {
@@ -341,7 +341,7 @@ export default function App() {
     } else if (route.view === 'departments') {
       title = 'Departments & Agencies Directory — COA Salaries & Allowances | BetterGov.ph';
     } else if (route.view === 'officials') {
-      title = 'Government Officials Directory (40,836 Officials) — COA ROSA | BetterGov.ph';
+      title = 'Government Officials Directory (42,479 Officials) — COA ROSA | BetterGov.ph';
     } else if (route.view === 'sources') {
       title = 'Data Sources & R2 Downloads — COA ROSA | BetterGov.ph';
     } else if (route.view === 'methodology') {
@@ -373,10 +373,10 @@ export default function App() {
           <div className="ed-beta-left">
             <span className="ed-beta-flag">OPEN DATA</span>
             <span className="ed-beta-full">
-              BETTERGOV.PH · COA Report on Salaries and Allowances — Senior Officials &amp; Board Members (Years 2009–2024)
+              BETTERGOV.PH · COA Report on Salaries and Allowances — Senior Officials &amp; Board Members (Years 2009–2025)
             </span>
             <span className="ed-beta-short">
-              COA Salaries &amp; Allowances (2009–2024)
+              COA Salaries &amp; Allowances (2009–2025)
             </span>
           </div>
           <div className="ed-beta-right">
@@ -422,7 +422,7 @@ export default function App() {
               <div className="brand-tagline">
                 COA REPORT ON SALARIES AND ALLOWANCES
                 <br />
-                SENIOR OFFICIALS &amp; BOARD COMPENSATION · 2009–2024
+                SENIOR OFFICIALS &amp; BOARD COMPENSATION · 2009–2025
               </div>
             </a>
 
@@ -741,7 +741,7 @@ export default function App() {
                   <div className="card-body">
                     <h2 className="card-title">Agency not found</h2>
                     <p style={{ color: '#2b3a55' }}>
-                      We could not find an agency matching this URL in the COA ROSA 2009–2024 dataset.
+                      We could not find an agency matching this URL in the COA ROSA 2009–2025 dataset.
                     </p>
                     <button
                       type="button"
@@ -844,7 +844,7 @@ export default function App() {
               </p>
               <div className="ed-footer-flags">
                 <span className="ed-footer-flag">OPEN SOURCE</span>
-                <span className="ed-footer-flag">COA ROSA 2009–2024</span>
+                <span className="ed-footer-flag">COA ROSA 2009–2025</span>
                 <span className="ed-footer-flag">AUDITED CROSS-CHECKS</span>
               </div>
             </div>
@@ -861,7 +861,7 @@ export default function App() {
                       openNavTab('overview');
                     }}
                   >
-                    Global Overview (2009–2024)
+                    Global Overview (2009–2025)
                   </a>
                 </li>
                 <li>
@@ -955,7 +955,7 @@ export default function App() {
           </div>
 
           <div className="ed-footer-bottom">
-            <span>SOURCE: COMMISSION ON AUDIT (COA) ANNUAL ROSA REPORTS · YEARS 2009–2024</span>
+            <span>SOURCE: COMMISSION ON AUDIT (COA) ANNUAL ROSA REPORTS · YEARS 2009–2025</span>
             <span>BETTERGOV.PH · MIT</span>
           </div>
         </div>

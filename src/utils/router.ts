@@ -25,7 +25,7 @@ export function parseRoute(pathname: string): AppRoute {
     if (Number.isInteger(yr) && yr >= 2009 && yr <= 2030) {
       return { view: 'year', year: yr };
     }
-    return { view: 'year', year: 2024 };
+    return { view: 'year', year: 2025 };
   }
   if (head === 'agencies' || head === 'departments') {
     if (parts[1] && SAFE_SLUG_RE.test(parts[1].toLowerCase())) {

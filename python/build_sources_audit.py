@@ -556,7 +556,7 @@ def main() -> None:
         {
             "name": "departments.json",
             "localUrl": "/data/departments.json",
-            "kind": "JSON · 1,549 AGENCIES",
+            "kind": f"JSON · {len(json.loads((WEB_DATA_DIR / 'departments.json').read_text(encoding='utf-8'))):,} AGENCIES",
             "sizeLabel": fmt_mb((WEB_DATA_DIR / "departments.json").stat().st_size),
         },
         {

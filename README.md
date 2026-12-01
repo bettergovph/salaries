@@ -1,12 +1,13 @@
 # BetterGov.ph — Philippine Government Officials' Salaries (COA ROSA Explorer)
 
-Open-source civic data explorer, public REST API, and stateless MCP server over 16 years of Commission on Audit (COA) Annual Reports on Salaries and Allowances (ROSA), covering **Years 2009–2024**.
+Open-source civic data explorer, public REST API, and stateless MCP server over 17 years of Commission on Audit (COA) Annual Reports on Salaries and Allowances (ROSA), covering **Years 2009–2025**.
 
 - **Live Portal:** https://salaries.bettergov.ph
 - **API & MCP Docs:** https://salaries.bettergov.ph/docs
 - **Public REST API:** https://salaries.bettergov.ph/api/v1
 - **OpenAPI 3.1 Spec:** https://salaries.bettergov.ph/api/v1/openapi.json
 - **MCP Endpoint (Streamable HTTP):** `https://salaries.bettergov.ph/mcp`
+- **Normalized Parquet Dataset (HuggingFace):** https://huggingface.co/datasets/bettergovph/coa-salaries
 - **Open Data Archive (Cloudflare R2):** https://salaries-assets.bettergov.ph
 
 > **Coverage Note — Mostly Senior Officials & Board Members:**
@@ -16,9 +17,9 @@ Open-source civic data explorer, public REST API, and stateless MCP server over 
 
 ## Highlights
 
-- **Global People Directory (`/people`):** Search, filter, and browse all **40,836 unique government officials** (2009–2024) by name, agency, acronym (`BSP`, `DFA`, `DOH`, `SC`, etc.), position, tier, sector, initial letter (`A–Z`), or year, with dedicated profile pages (`/people/:slug`) showing multi-year history and Part VI itemized pay breakdowns.
-- **Global Agency Directory (`/agencies`):** Browse all **1,549 departments and agencies** with A–Z filtering, sector filters, and dedicated SEO-friendly agency pages (`/agencies/:slug`) featuring multi-year payout charts and full yearly officials rosters.
-- **Annual Views & Analytics:** Year-by-year breakdowns (`/year/2024`–`/year/2009`), Sectors & Position Tiers (`/sectors`), Pay Mix & Indirect Benefits in PHP & USD (`/pay-mix`), and Regional Water Districts & SUCs (`/regions`).
+- **Global People Directory (`/people`):** Search, filter, and browse all **42,479 unique government officials** (2009–2025) by name, agency, acronym (`BSP`, `DFA`, `DOH`, `SC`, etc.), position, tier, sector, initial letter (`A–Z`), or year, with dedicated profile pages (`/people/:slug`) showing multi-year history and Part VI itemized pay breakdowns.
+- **Global Agency Directory (`/agencies`):** Browse all **1,558 departments and agencies** with A–Z filtering, sector filters, and dedicated SEO-friendly agency pages (`/agencies/:slug`) featuring multi-year payout charts and full yearly officials rosters.
+- **Annual Views & Analytics:** Year-by-year breakdowns (`/year/2025`–`/year/2009`), Sectors & Position Tiers (`/sectors`), Pay Mix & Indirect Benefits in PHP & USD (`/pay-mix`), and Regional Water Districts & SUCs (`/regions`).
 - **Verifiable Data Provenance (`/sources`, `/methodology`):** SHA-256 fingerprints for all official COA PDFs, direct Cloudflare R2 links, Apache Parquet tables, CSV reports, and automated cross-check reconciliation logs.
 - **Public REST API & MCP Server (`/api/v1`, `/mcp`):** Read-only, CORS-open JSON API and stateless Streamable HTTP MCP server sharing one unified Cloudflare Worker data engine (`worker/api.ts`).
 
@@ -49,17 +50,17 @@ Available MCP tools: `search_people`, `get_person`, `search_directory`, `get_age
 ## Public REST API Examples
 
 ```bash
-# Search government officials at BSP in Year 2024
-curl -s "https://salaries.bettergov.ph/api/v1/people?agency=BSP&year=2024&limit=5" | jq
+# Search government officials at BSP in Year 2025
+curl -s "https://salaries.bettergov.ph/api/v1/people?agency=BSP&year=2025&limit=5" | jq
 
-# Fetch a single official's multi-year history & itemized Year 2024 breakdown
-curl -s "https://salaries.bettergov.ph/api/v1/people/remolona-eli-jr-mendiola?year=2024" | jq
+# Fetch a single official's multi-year history & itemized Year 2025 breakdown
+curl -s "https://salaries.bettergov.ph/api/v1/people/remolona-eli-jr-mendiola?year=2025" | jq
 
 # Search the global agency directory by sector and starting letter
 curl -s "https://salaries.bettergov.ph/api/v1/directory?sector=GOCCs&letter=B&limit=10" | jq
 
-# Fetch Bangko Sentral ng Pilipinas history & Year 2024 officials roster
-curl -s "https://salaries.bettergov.ph/api/v1/directory/bangko-sentral-ng-pilipinas?year=2024" | jq
+# Fetch Bangko Sentral ng Pilipinas history & Year 2025 officials roster
+curl -s "https://salaries.bettergov.ph/api/v1/directory/bangko-sentral-ng-pilipinas?year=2025" | jq
 ```
 
 ---
@@ -113,7 +114,7 @@ npx wrangler dev
 
 ## Reproducing the Python Data Pipeline
 
-Raw COA PDFs (`CY-2009.pdf`–`CY-2024.pdf`), intermediate CSVs, Parquet tables, and analytical reports are excluded from Git and hosted on R2 (`https://salaries-assets.bettergov.ph/`).
+Raw COA PDFs (`CY-2009.pdf`–`CY-2025.pdf`), intermediate CSVs, Parquet tables, and analytical reports are excluded from Git and hosted on R2 (`https://salaries-assets.bettergov.ph/`).
 
 ```bash
 python3 -m venv python/venv
@@ -137,7 +138,7 @@ python3 build_directory_assets.py          # Step 6: Build people.json, agency s
 ├── index.html                        # App shell + base SEO / OpenGraph metadata
 ├── public/
 │   ├── og-image.png                  # 1200x630 editorial OpenGraph card
-│   ├── robots.txt & sitemap.xml      # 1,573 indexable URLs (agencies, years, views)
+│   ├── robots.txt & sitemap.xml      # 1,583 indexable URLs (agencies, years, views)
 │   ├── logos/                        # BetterGov.ph brand assets
 │   └── data/                         # Pre-aggregated JSON bundles (overview, departments, people, years)
 ├── src/                              # React 19 + TypeScript + Vite 7 + Recharts SPA

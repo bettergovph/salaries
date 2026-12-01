@@ -3,7 +3,7 @@ import { handleMcp } from './mcp';
 import { handleDocs } from './docs';
 
 // Compact tuple from public/data/seo_agencies.json:
-// [agency, sector, region, totalAll, payout2024, officials2024, firstYear, lastYear, totalRecords]
+// [agency, sector, region, totalAll, payoutLatest, officialsLatest, firstYear, lastYear, totalRecords]
 type AgencySeoTuple = [
   string,
   string,
@@ -70,9 +70,9 @@ async function resolvePageMeta(
 
   if (parts.length === 0) {
     return {
-      title: 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2024)',
+      title: 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2025)',
       description:
-        'Explore 16 years of audited Commission on Audit (COA) compensation for Philippine government principal officers, executives, and governing board members across agencies, GOCCs, water districts, and SUCs (2009–2024).',
+        'Explore 17 years of audited Commission on Audit (COA) compensation for Philippine government principal officers, executives, and governing board members across agencies, GOCCs, water districts, and SUCs (2009–2025).',
       canonical: `${SITE_ORIGIN}/`,
       status: 200,
     };
@@ -86,16 +86,16 @@ async function resolvePageMeta(
       const seoMap = await getAgencySeoMap(env, origin);
       const entry = seoMap[slug];
       if (entry) {
-        const [agency, sector, region, totalAll, payout2024, officials2024, firstYear, lastYear] =
+        const [agency, sector, region, totalAll, payoutLatest, officialsLatest, firstYear, lastYear] =
           entry;
         const regionNote = region ? ` (${region})` : '';
-        const y24Note =
-          payout2024 !== null
-            ? ` Year 2024 payout: ${fmtPhpCompact(payout2024)}${officials2024 ? ` across ${officials2024} reported officials` : ''}.`
+        const latestNote =
+          payoutLatest !== null
+            ? ` Year ${lastYear} payout: ${fmtPhpCompact(payoutLatest)}${officialsLatest ? ` across ${officialsLatest} reported officials` : ''}.`
             : '';
         return {
           title: `${agency} — Salaries & Allowances (${firstYear}–${lastYear}) | BetterGov.ph`,
-          description: `Audited COA ROSA compensation for principal officers, executives, and governing board members of ${agency} (${sector}${regionNote}), Years ${firstYear}–${lastYear}. Cumulative officials payout: ${fmtPhpCompact(totalAll)}.${y24Note}`,
+          description: `Audited COA ROSA compensation for principal officers, executives, and governing board members of ${agency} (${sector}${regionNote}), Years ${firstYear}–${lastYear}. Cumulative officials payout: ${fmtPhpCompact(totalAll)}.${latestNote}`,
           canonical: `${SITE_ORIGIN}/agencies/${slug}`,
           status: 200,
         };
@@ -103,7 +103,7 @@ async function resolvePageMeta(
     }
     return {
       title: 'Agency Not Found — COA Salaries & Allowances | BetterGov.ph',
-      description: 'The requested government agency page was not found in the COA ROSA 2009–2024 directory.',
+      description: 'The requested government agency page was not found in the COA ROSA 2009–2025 directory.',
       canonical: `${SITE_ORIGIN}/agencies`,
       status: 404,
     };
@@ -111,9 +111,9 @@ async function resolvePageMeta(
 
   if (head === 'agencies' || head === 'departments') {
     return {
-      title: 'Departments & Agencies Directory (1,549 Agencies) — COA ROSA | BetterGov.ph',
+      title: 'Departments & Agencies Directory (1,558 Agencies) — COA ROSA | BetterGov.ph',
       description:
-        'Browse dedicated compensation pages for 1,549 Philippine National Government Agencies, GOCCs, Water Districts, and SUCs covering senior officials and governing board members (2009–2024).',
+        'Browse dedicated compensation pages for 1,558 Philippine National Government Agencies, GOCCs, Water Districts, and SUCs covering senior officials and governing board members (2009–2025).',
       canonical: `${SITE_ORIGIN}/agencies`,
       status: 200,
     };
@@ -125,7 +125,7 @@ async function resolvePageMeta(
       return {
         title: 'Government Official Compensation Profile — COA ROSA | BetterGov.ph',
         description:
-          'Multi-year audited COA Report on Salaries and Allowances (ROSA) compensation profile covering principal officers, executives, and governing board members (2009–2024).',
+          'Multi-year audited COA Report on Salaries and Allowances (ROSA) compensation profile covering principal officers, executives, and governing board members (2009–2025).',
         canonical: `${SITE_ORIGIN}/people/${slug}`,
         status: 200,
       };
@@ -140,9 +140,9 @@ async function resolvePageMeta(
 
   if (head === 'people' || head === 'officials') {
     return {
-      title: 'People Directory — Search All 40,836 Government Officials | BetterGov.ph',
+      title: 'People Directory — Search All 42,479 Government Officials | BetterGov.ph',
       description:
-        'Search all 40,836 Philippine government officials reported in COA ROSA (2009–2024) by name, agency, acronym, position, or sector. Covers mostly principal officers, executives, and governing board members.',
+        'Search all 42,479 Philippine government officials reported in COA ROSA (2009–2025) by name, agency, acronym, position, or sector. Covers mostly principal officers, executives, and governing board members.',
       canonical: `${SITE_ORIGIN}/people`,
       status: 200,
     };
@@ -150,7 +150,7 @@ async function resolvePageMeta(
 
   if (head === 'year' && parts[1]) {
     const yr = Number(parts[1]);
-    if (Number.isInteger(yr) && yr >= 2009 && yr <= 2024) {
+    if (Number.isInteger(yr) && yr >= 2009 && yr <= 2025) {
       return {
         title: `Year ${yr} Salaries & Allowances — COA ROSA | BetterGov.ph`,
         description: `Audited Commission on Audit (COA) Report on Salaries and Allowances for Year ${yr} covering senior officials, principal officers, and governing board members across Philippine government agencies.`,
@@ -163,7 +163,7 @@ async function resolvePageMeta(
   if (head === 'sectors') {
     return {
       title: 'Sectors & Position Tiers — COA Salaries & Allowances | BetterGov.ph',
-      description: 'Compare senior official compensation across NGAs, GOCCs, Water Districts, SUCs, and leadership position tiers (2009–2024).',
+      description: 'Compare senior official compensation across NGAs, GOCCs, Water Districts, SUCs, and leadership position tiers (2009–2025).',
       canonical: `${SITE_ORIGIN}/sectors`,
       status: 200,
     };
@@ -181,7 +181,7 @@ async function resolvePageMeta(
   if (head === 'regions') {
     return {
       title: 'Regional Compensation (Water Districts & SUCs) — COA ROSA | BetterGov.ph',
-      description: 'Regional breakdown of official compensation across Philippine Water Districts and State Universities & Colleges (2009–2024).',
+      description: 'Regional breakdown of official compensation across Philippine Water Districts and State Universities & Colleges (2009–2025).',
       canonical: `${SITE_ORIGIN}/regions`,
       status: 200,
     };
@@ -190,7 +190,7 @@ async function resolvePageMeta(
   if (head === 'sources') {
     return {
       title: 'Data Sources, PDFs & Parquet Downloads — COA ROSA | BetterGov.ph',
-      description: 'Download official COA ROSA PDFs (2009–2024, with SHA-256 checksums), Apache Parquet tables, and CSV reports from Cloudflare R2.',
+      description: 'Download official COA ROSA PDFs (2009–2025, with SHA-256 checksums), Apache Parquet tables, and CSV reports from Cloudflare R2.',
       canonical: `${SITE_ORIGIN}/sources`,
       status: 200,
     };
@@ -199,16 +199,16 @@ async function resolvePageMeta(
   if (head === 'methodology') {
     return {
       title: 'Methodology & Cross-Checks — COA ROSA | BetterGov.ph',
-      description: 'PDF extraction pipeline, Type3 font decoding, normalization rules, and automated cross-checks across 16 years (2009–2024) of COA ROSA reports.',
+      description: 'PDF extraction pipeline, Type3 font decoding, normalization rules, and automated cross-checks across 17 years (2009–2025) of COA ROSA reports.',
       canonical: `${SITE_ORIGIN}/methodology`,
       status: 200,
     };
   }
 
   return {
-    title: 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2024)',
+    title: 'BetterGov.ph · COA Report on Salaries and Allowances (2009–2025)',
     description:
-      'Audited Commission on Audit (COA) compensation for Philippine government principal officers, executives, and governing board members (2009–2024).',
+      'Audited Commission on Audit (COA) compensation for Philippine government principal officers, executives, and governing board members (2009–2025).',
     canonical: `${SITE_ORIGIN}/`,
     status: 200,
   };
